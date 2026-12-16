@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLT Graded Assignments Quiz — Weeks 1 to 10</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* Subtle scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { opacity: 1; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">MLT</div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Machine Learning Techniques</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Graded Assignments • Weeks 1–10 (97 Qs)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group">
+          <button id="modePracticeBtn" class="px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-lg transition-all">Practice</button>
+          <button id="modeExamBtn" class="px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-lg transition-all">Exam</button>
+        </div>
+
+        <!-- Scorecard Button -->
+        <button id="scorecardBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Scorecard
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="Toggle Theme">
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Body Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar: Week Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-40 lg:z-10 h-[calc(100vh-4rem)] w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Assignments</span>
+        <button id="sidebarCloseBtn" class="lg:hidden p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav id="weekNavList" class="flex-1 overflow-y-auto p-3 space-y-1.5"></nav>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2 bg-slate-50/70 dark:bg-slate-900/70">
+        <button id="mobileScorecardBtn" class="sm:hidden w-full py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">View Scorecard</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="resetWeekBtn" class="py-2 px-2.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Reset Week</button>
+          <button id="resetAllBtn" class="py-2 px-2.5 rounded-xl text-xs font-medium border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/40 transition">Reset All</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <!-- Quiz View -->
+      <div id="quizView" class="max-w-4xl mx-auto space-y-5">
+        <!-- Week Header & Progress -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="currentScopeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Week 1</span>
+                <span id="reviewFilterBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Reviewing Missed</span>
+              </div>
+              <h2 id="currentScopeTitle" class="text-lg sm:text-xl font-bold mt-1">PCA &amp; Projections</h2>
+            </div>
+            <div class="text-right">
+              <div id="progressText" class="text-xs font-semibold text-slate-600 dark:text-slate-300">0 / 11 Answered</div>
+              <div id="examStatusText" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Practice Mode</div>
+            </div>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <!-- Question Navigator Pills -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Question Navigator</span>
+              <button id="exitReviewBtn" class="hidden text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Show All Questions</button>
+            </div>
+            <div id="questionPills" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-0.5"></div>
+          </div>
+        </div>
+
+        <!-- Common Data Container (conditionally shown) -->
+        <div id="commonDataCard" class="hidden bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-200/80 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">Common Data</span>
+            <span id="commonDataTitle" class="text-xs font-semibold text-amber-900 dark:text-amber-200"></span>
+          </div>
+          <div id="commonDataContent" class="text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3"></div>
+        </div>
+
+        <!-- Active Question Card -->
+        <div id="questionCard" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+          <!-- Question Meta -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span id="qNumberBadge" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">Question 1 of 11</span>
+              <span id="qIdTag" class="text-xs text-slate-400 dark:text-slate-500 font-mono">W1-Q1</span>
+            </div>
+            <span id="qTypeBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+          </div>
+
+          <!-- Question Prompt -->
+          <div id="qText" class="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-100 space-y-2"></div>
+
+          <!-- Optional Question Diagram -->
+          <div id="qDiagram" class="hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 overflow-x-auto flex justify-center"></div>
+
+          <!-- Options / Numeric Input Area -->
+          <div id="qInputArea" class="space-y-2.5"></div>
+
+          <!-- Feedback & Explanation Box -->
+          <div id="feedbackBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed space-y-1.5"></div>
+
+          <!-- Action Buttons -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <button id="prevBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+              &larr; Previous
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              <button id="checkBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+                Check Answer
+              </button>
+              <button id="submitExamBtn" class="hidden px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+                Submit Exam
+              </button>
+              <button id="nextBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                Next &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scorecard View -->
+      <div id="scorecardView" class="hidden max-w-4xl mx-auto space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-xl font-bold">Performance Scorecard</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Overall summary across all 10 weeks (97 questions)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="reviewMissedBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                Review Missed Questions
+              </button>
+              <button id="backToQuizBtn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                Back to Quiz
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Graded</div>
+              <div id="scGraded" class="text-2xl font-bold mt-1">0 / 97</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 p-4 border border-emerald-200 dark:border-emerald-800/60">
+              <div class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">Correct</div>
+              <div id="scCorrect" class="text-2xl font-bold text-emerald-700 dark:text-emerald-300 mt-1">0</div>
+            </div>
+            <div class="rounded-xl bg-rose-50 dark:bg-rose-950/30 p-4 border border-rose-200 dark:border-rose-800/60">
+              <div class="text-xs text-rose-700 dark:text-rose-300 font-medium">Incorrect</div>
+              <div id="scIncorrect" class="text-2xl font-bold text-rose-700 dark:text-rose-300 mt-1">0</div>
+            </div>
+            <div class="rounded-xl bg-indigo-50 dark:bg-indigo-950/30 p-4 border border-indigo-200 dark:border-indigo-800/60">
+              <div class="text-xs text-indigo-700 dark:text-indigo-300 font-medium">Accuracy</div>
+              <div id="scAccuracy" class="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mt-1">0%</div>
+            </div>
+          </div>
+
+          <!-- Breakdown Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-xs uppercase text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Week</th>
+                  <th class="px-4 py-3 font-semibold">Topic</th>
+                  <th class="px-4 py-3 font-semibold text-center">Graded</th>
+                  <th class="px-4 py-3 font-semibold text-center">Correct</th>
+                  <th class="px-4 py-3 font-semibold text-right">Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="scWeekTable" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Confirmation Modal (no alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 id="modalTitle" class="text-base font-bold">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modalCancelBtn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cancel</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEEKS METADATA
+    // =========================================================================
+    const WEEKS = [
+      { id: 1, title: 'Week 1', topic: 'PCA & Projections' },
+      { id: 2, title: 'Week 2', topic: 'Kernel PCA' },
+      { id: 3, title: 'Week 3', topic: 'K-Means & K-Means++' },
+      { id: 4, title: 'Week 4', topic: 'MLE, Bayesian, GMM & EM' },
+      { id: 5, title: 'Week 5', topic: 'Linear & Kernel Regression' },
+      { id: 6, title: 'Week 6', topic: 'Ridge, Subgradients & CV' },
+      { id: 7, title: 'Week 7', topic: 'k-NN & Decision Trees' },
+      { id: 8, title: 'Week 8', topic: 'Generative & Naive Bayes' },
+      { id: 9, title: 'Week 9', topic: 'Perceptron & Logistic Reg.' },
+      { id: 10, title: 'Week 10', topic: 'Support Vector Machines' }
+    ];
+
+    // =========================================================================
+    // 2. INLINE SVG DIAGRAMS
+    // =========================================================================
+    const DIAGRAMS = {
+      w1_q2_5: `
+        <svg viewBox="0 0 360 240" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <!-- Axes -->
+          <line x1="20" y1="200" x2="340" y2="200" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="100" y1="230" x2="100" y2="15" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+          <text x="330" y="218" font-size="13" font-style="italic" fill="currentColor">x₁</text>
+          <text x="80" y="25" font-size="13" font-style="italic" fill="currentColor">x₂</text>
+          <!-- Line L -->
+          <line x1="65" y1="235" x2="300" y2="0" stroke="#64748b" stroke-width="1.5"/>
+          <text x="295" y="25" font-size="14" font-style="italic" font-weight="bold" fill="currentColor">L</text>
+          <!-- Vectors -->
+          <line x1="100" y1="200" x2="132" y2="168" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="100" y1="200" x2="164" y2="40" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)"/>
+          <!-- Points -->
+          <circle cx="100" cy="200" r="4.5" fill="#ef4444"/>
+          <text x="82" y="192" font-size="13" font-style="italic" fill="currentColor">O</text>
+          <circle cx="135" cy="165" r="4.5" fill="#3b82f6" stroke="currentColor" stroke-width="1"/>
+          <text x="145" y="175" font-size="13" fill="currentColor">R (1, 1)</text>
+          <circle cx="166" cy="36" r="4.5" fill="#3b82f6" stroke="currentColor" stroke-width="1"/>
+          <text x="176" y="42" font-size="13" fill="currentColor">P (2, 5)</text>
+        </svg>`,
+
+      w1_q6: `
+        <svg viewBox="0 0 540 220" class="w-full max-w-xl h-auto text-slate-800 dark:text-slate-200">
+          <!-- Image 1: Perpendicular residues -->
+          <g transform="translate(0,0)">
+            <text x="10" y="18" font-size="13" font-weight="bold" fill="currentColor">Image-1</text>
+            <line x1="20" y1="130" x2="245" y2="130" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="110" y1="205" x2="110" y2="25" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="25" y1="205" x2="235" y2="25" stroke="#64748b" stroke-width="1.5"/>
+            <text x="228" y="45" font-size="12" font-style="italic" fill="currentColor">L</text>
+            <!-- Perpendicular red segments -->
+            <line x1="45" y1="150" x2="65" y2="171" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="45" cy="150" r="4" fill="#3b82f6"/>
+            <line x1="90" y1="175" x2="76" y2="161" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="90" cy="175" r="4" fill="#3b82f6"/>
+            <line x1="130" y1="75" x2="152" y2="96" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="130" cy="75" r="4" fill="#3b82f6"/>
+            <line x1="210" y1="90" x2="191" y2="63" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="210" cy="90" r="4" fill="#3b82f6"/>
+          </g>
+          <!-- Image 2: Vertical segments -->
+          <g transform="translate(275,0)">
+            <text x="10" y="18" font-size="13" font-weight="bold" fill="currentColor">Image-2</text>
+            <line x1="20" y1="130" x2="245" y2="130" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="110" y1="205" x2="110" y2="25" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="25" y1="205" x2="235" y2="25" stroke="#64748b" stroke-width="1.5"/>
+            <text x="228" y="45" font-size="12" font-style="italic" fill="currentColor">L</text>
+            <!-- Vertical red segments -->
+            <line x1="45" y1="150" x2="45" y2="188" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="45" cy="150" r="4" fill="#3b82f6"/>
+            <line x1="90" y1="175" x2="90" y2="149" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="90" cy="175" r="4" fill="#3b82f6"/>
+            <line x1="130" y1="75" x2="130" y2="115" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="130" cy="75" r="4" fill="#3b82f6"/>
+            <line x1="210" y1="90" x2="210" y2="46" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="210" cy="90" r="4" fill="#3b82f6"/>
+          </g>
+        </svg>`,
+
+      w1_q8_9: `
+        <svg viewBox="0 0 420 180" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <!-- Grid -->
+          <g stroke="#cbd5e1" stroke-opacity="0.5" stroke-width="1">
+            <line x1="60" y1="15" x2="60" y2="165"/><line x1="110" y1="15" x2="110" y2="165"/>
+            <line x1="160" y1="15" x2="160" y2="165"/><line x1="260" y1="15" x2="260" y2="165"/>
+            <line x1="310" y1="15" x2="310" y2="165"/><line x1="360" y1="15" x2="360" y2="165"/>
+            <line x1="20" y1="40" x2="400" y2="40"/><line x1="20" y1="140" x2="400" y2="140"/>
+          </g>
+          <!-- Axes -->
+          <line x1="20" y1="90" x2="400" y2="90" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="210" y1="15" x2="210" y2="165" stroke="currentColor" stroke-width="1.5"/>
+          <!-- Labels -->
+          <g font-size="11" fill="currentColor" text-anchor="middle">
+            <text x="60" y="106">-3</text><text x="110" y="106">-2</text><text x="160" y="106">-1</text>
+            <text x="202" y="106">0</text><text x="260" y="106">1</text><text x="310" y="106">2</text><text x="360" y="106">3</text>
+            <text x="198" y="44">1</text><text x="196" y="144">-1</text>
+          </g>
+          <!-- 8 Points -->
+          <g fill="#2563eb" stroke="currentColor" stroke-width="1">
+            <circle cx="60" cy="90" r="4.5"/><circle cx="110" cy="40" r="4.5"/><circle cx="110" cy="90" r="4.5"/>
+            <circle cx="160" cy="90" r="4.5"/><circle cx="260" cy="90" r="4.5"/><circle cx="310" cy="90" r="4.5"/>
+            <circle cx="310" cy="140" r="4.5"/><circle cx="360" cy="90" r="4.5"/>
+          </g>
+        </svg>`,
+
+      w1_q11: `
+        <svg viewBox="0 0 360 240" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <defs>
+            <marker id="arr11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <!-- Original axes -->
+          <line x1="20" y1="130" x2="340" y2="130" stroke="currentColor" stroke-width="1.2" marker-end="url(#arr11)"/>
+          <line x1="180" y1="225" x2="180" y2="15" stroke="currentColor" stroke-width="1.2" marker-end="url(#arr11)"/>
+          <text x="330" y="146" font-size="12" font-style="italic" fill="currentColor">x₁</text>
+          <text x="162" y="25" font-size="12" font-style="italic" fill="currentColor">x₂</text>
+          <!-- Dashed PC axes -->
+          <line x1="125" y1="225" x2="255" y2="15" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <line x1="25" y1="35" x2="330" y2="222" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <!-- PC vectors w1, w2 -->
+          <line x1="180" y1="130" x2="215" y2="75" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr11)"/>
+          <text x="218" y="95" font-size="13" font-weight="bold" fill="#4f46e5">w₁</text>
+          <line x1="180" y1="130" x2="125" y2="96" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr11)"/>
+          <text x="115" y="114" font-size="13" font-weight="bold" fill="#4f46e5">w₂</text>
+          <!-- Origin -->
+          <circle cx="180" cy="130" r="4" fill="#ef4444"/>
+          <!-- Points P and Q -->
+          <circle cx="105" cy="155" r="4.5" fill="#3b82f6" stroke="currentColor" stroke-width="1"/>
+          <text x="88" y="162" font-size="13" font-style="italic" font-weight="bold" fill="currentColor">P</text>
+          <circle cx="275" cy="95" r="4.5" fill="#3b82f6" stroke="currentColor" stroke-width="1"/>
+          <text x="285" y="95" font-size="13" font-style="italic" font-weight="bold" fill="currentColor">Q</text>
+        </svg>`,
+
+      w3_q4: `
+        <svg viewBox="0 0 400 220" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <!-- Axes -->
+          <line x1="20" y1="170" x2="380" y2="170" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="210" y1="210" x2="210" y2="15" stroke="currentColor" stroke-width="1.2"/>
+          <!-- Connecting dotted line between mu1(-50,40) and mu2(30,20) -->
+          <line x1="85" y1="70" x2="285" y2="120" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <!-- Lines l1, l2, l3, l4 -->
+          <line x1="95" y1="205" x2="145" y2="15" stroke="#dc2626" stroke-width="2"/>
+          <text x="125" y="28" font-size="13" font-weight="bold" fill="#dc2626">l₁</text>
+          <line x1="190" y1="210" x2="180" y2="15" stroke="#9333ea" stroke-width="2"/>
+          <text x="165" y="34" font-size="13" font-weight="bold" fill="#9333ea">l₂</text>
+          <line x1="160" y1="200" x2="210" y2="15" stroke="#16a34a" stroke-width="2"/>
+          <text x="216" y="28" font-size="13" font-weight="bold" fill="#16a34a">l₃</text>
+          <line x1="220" y1="210" x2="270" y2="30" stroke="#2563eb" stroke-width="2"/>
+          <text x="275" y="45" font-size="13" font-weight="bold" fill="#2563eb">l₄</text>
+          <!-- Means -->
+          <circle cx="85" cy="70" r="5" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="72" y="56" font-size="13" font-weight="bold" fill="currentColor">μ₁</text>
+          <circle cx="285" cy="120" r="5" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="285" y="106" font-size="13" font-weight="bold" fill="currentColor">μ₂</text>
+        </svg>`,
+
+      w3_q5: `
+        <svg viewBox="0 0 440 240" class="w-full max-w-lg h-auto text-slate-800 dark:text-slate-200">
+          <!-- Helper: 4 panels -->
+          <!-- IMAGE-1 -->
+          <g transform="translate(10,10)">
+            <rect width="195" height="95" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <text x="97" y="110" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">IMAGE-1</text>
+            <line x1="95" y1="50" x2="30" y2="0" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="95" y1="50" x2="0" y2="75" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="95" y1="50" x2="195" y2="62" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="40" cy="40" r="5" fill="#ef4444" stroke="currentColor"/>
+            <circle cx="145" cy="28" r="5" fill="#16a34a" stroke="currentColor"/>
+            <circle cx="82" cy="80" r="5" fill="#3b82f6" stroke="currentColor"/>
+          </g>
+          <!-- IMAGE-2 -->
+          <g transform="translate(230,10)">
+            <rect width="195" height="95" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <text x="97" y="110" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">IMAGE-2</text>
+            <line x1="95" y1="50" x2="115" y2="0" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="95" y1="50" x2="25" y2="95" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="95" y1="50" x2="135" y2="95" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="40" cy="40" r="5" fill="#ef4444" stroke="currentColor"/>
+            <circle cx="145" cy="28" r="5" fill="#16a34a" stroke="currentColor"/>
+            <circle cx="82" cy="80" r="5" fill="#3b82f6" stroke="currentColor"/>
+          </g>
+          <!-- IMAGE-3 -->
+          <g transform="translate(10,128)">
+            <rect width="195" height="95" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <text x="97" y="110" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">IMAGE-3</text>
+            <line x1="95" y1="50" x2="150" y2="0" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="95" y1="50" x2="0" y2="80" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="95" y1="50" x2="100" y2="95" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="40" cy="40" r="5" fill="#ef4444" stroke="currentColor"/>
+            <circle cx="145" cy="28" r="5" fill="#16a34a" stroke="currentColor"/>
+            <circle cx="82" cy="80" r="5" fill="#3b82f6" stroke="currentColor"/>
+          </g>
+          <!-- IMAGE-4 (Valid Voronoi) -->
+          <g transform="translate(230,128)">
+            <rect width="195" height="95" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <text x="97" y="110" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">IMAGE-4</text>
+            <line x1="95" y1="50" x2="84" y2="0" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="95" y1="50" x2="0" y2="82" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="95" y1="50" x2="195" y2="90" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="40" cy="40" r="5" fill="#ef4444" stroke="currentColor"/>
+            <circle cx="145" cy="28" r="5" fill="#16a34a" stroke="currentColor"/>
+            <circle cx="82" cy="80" r="5" fill="#3b82f6" stroke="currentColor"/>
+          </g>
+        </svg>`,
+
+      w3_q6: `
+        <svg viewBox="0 0 510 175" class="w-full max-w-xl h-auto text-slate-800 dark:text-slate-200">
+          <!-- Original Data -->
+          <g transform="translate(10,10)">
+            <rect width="145" height="145" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="72" cy="72" r="52" fill="none" stroke="#2563eb" stroke-width="7" stroke-dasharray="2,4"/>
+            <circle cx="72" cy="72" r="26" fill="none" stroke="#2563eb" stroke-width="7" stroke-dasharray="2,4"/>
+            <text x="72" y="160" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Dataset</text>
+          </g>
+          <!-- Image-1 (Rings) -->
+          <g transform="translate(182,10)">
+            <rect width="145" height="145" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="72" cy="72" r="52" fill="none" stroke="#6b21a8" stroke-width="7" stroke-dasharray="2,4"/>
+            <circle cx="72" cy="72" r="26" fill="none" stroke="#eab308" stroke-width="7" stroke-dasharray="2,4"/>
+            <text x="72" y="160" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Image-1</text>
+          </g>
+          <!-- Image-2 (Linear Split) -->
+          <g transform="translate(354,10)">
+            <rect width="145" height="145" fill="none" stroke="currentColor" stroke-width="1"/>
+            <path d="M 35 109 A 52 52 0 0 1 109 35" fill="none" stroke="#6b21a8" stroke-width="7" stroke-dasharray="2,4"/>
+            <path d="M 109 35 A 52 52 0 0 1 35 109" fill="none" stroke="#eab308" stroke-width="7" stroke-dasharray="2,4"/>
+            <path d="M 54 90 A 26 26 0 0 1 90 54" fill="none" stroke="#6b21a8" stroke-width="7" stroke-dasharray="2,4"/>
+            <path d="M 90 54 A 26 26 0 0 1 54 90" fill="none" stroke="#eab308" stroke-width="7" stroke-dasharray="2,4"/>
+            <text x="72" y="160" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Image-2</text>
+          </g>
+        </svg>`,
+
+      w4_q6: `
+        <svg viewBox="0 0 460 170" class="w-full max-w-lg h-auto text-slate-800 dark:text-slate-200">
+          <!-- Prior -->
+          <g transform="translate(10,10)">
+            <text x="105" y="14" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Prior Distribution f(p)</text>
+            <line x1="20" y1="130" x2="200" y2="130" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="45" y1="145" x2="45" y2="25" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M 45 130 C 45 45, 70 40, 110 40 C 150 40, 175 45, 175 130" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+            <text x="45" y="146" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+            <text x="110" y="146" font-size="10" text-anchor="middle" fill="currentColor">0.5</text>
+            <text x="175" y="146" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+          </g>
+          <!-- Posterior -->
+          <g transform="translate(240,10)">
+            <text x="105" y="14" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Posterior Distribution f(p)</text>
+            <line x1="20" y1="130" x2="200" y2="130" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="45" y1="145" x2="45" y2="25" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M 45 130 Q 110 25, 175 130" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+            <text x="45" y="146" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+            <text x="110" y="146" font-size="10" text-anchor="middle" fill="currentColor">0.5</text>
+            <text x="175" y="146" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+          </g>
+        </svg>`,
+
+      w6_q3: `
+        <svg viewBox="0 0 360 220" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <!-- Axes -->
+          <line x1="20" y1="185" x2="340" y2="185" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="160" y1="210" x2="160" y2="15" stroke="currentColor" stroke-width="1.2"/>
+          <text x="332" y="200" font-size="12" font-weight="bold" fill="currentColor">x</text>
+          <text x="145" y="24" font-size="12" font-weight="bold" fill="currentColor">y</text>
+          <!-- Blue parabola x^2 for x <= 0 -->
+          <path d="M 75 20 Q 118 185, 160 185" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+          <!-- Green line 2x for 0 <= x <= 2 -->
+          <line x1="160" y1="185" x2="240" y2="65" stroke="#16a34a" stroke-width="2.5"/>
+          <!-- Brown line 4x-4 for x >= 2 -->
+          <line x1="240" y1="65" x2="265" y2="15" stroke="#92400e" stroke-width="2.5"/>
+          <!-- Points a1, a2, a3, a4 -->
+          <circle cx="95" cy="78" r="4.5" fill="#dc2626" stroke="currentColor"/>
+          <text x="74" y="82" font-size="12" font-weight="bold" fill="currentColor">a₁</text>
+          <circle cx="160" cy="185" r="4.5" fill="#dc2626" stroke="currentColor"/>
+          <text x="167" y="200" font-size="12" font-weight="bold" fill="currentColor">a₂</text>
+          <circle cx="206" cy="116" r="4.5" fill="#dc2626" stroke="currentColor"/>
+          <text x="215" y="122" font-size="12" font-weight="bold" fill="currentColor">a₃</text>
+          <circle cx="240" cy="65" r="4.5" fill="#dc2626" stroke="currentColor"/>
+          <text x="250" y="70" font-size="12" font-weight="bold" fill="currentColor">a₄</text>
+        </svg>`,
+
+      w7_q2: `
+        <svg viewBox="0 0 340 220" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <!-- Axes -->
+          <line x1="25" y1="190" x2="320" y2="190" stroke="currentColor" stroke-width="1.3"/>
+          <line x1="55" y1="210" x2="55" y2="15" stroke="currentColor" stroke-width="1.3"/>
+          <g font-size="11" fill="currentColor" text-anchor="middle">
+            <text x="115" y="206">1</text><text x="175" y="206">2</text><text x="235" y="206">3</text><text x="295" y="206">4</text>
+            <text x="42" y="144">1</text><text x="42" y="94">2</text><text x="42" y="44">3</text>
+          </g>
+          <!-- Blue points: (1,3), (2,3), (1,1) -->
+          <circle cx="115" cy="40" r="5.5" fill="#3b82f6" stroke="currentColor"/>
+          <circle cx="175" cy="40" r="5.5" fill="#3b82f6" stroke="currentColor"/>
+          <circle cx="115" cy="140" r="5.5" fill="#3b82f6" stroke="currentColor"/>
+          <!-- Red points: (3,3), (3,2), (3,1), (2,1) -->
+          <circle cx="235" cy="40" r="5.5" fill="#dc2626" stroke="currentColor"/>
+          <circle cx="235" cy="90" r="5.5" fill="#dc2626" stroke="currentColor"/>
+          <circle cx="235" cy="140" r="5.5" fill="#dc2626" stroke="currentColor"/>
+          <circle cx="175" cy="140" r="5.5" fill="#dc2626" stroke="currentColor"/>
+          <!-- Black train (1,2) & test (2,2) -->
+          <circle cx="115" cy="90" r="5.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="115" y="78" font-size="11" font-family="monospace" text-anchor="middle" fill="currentColor">train</text>
+          <circle cx="175" cy="90" r="5.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="175" y="78" font-size="11" font-family="monospace" text-anchor="middle" fill="currentColor">test</text>
+        </svg>`,
+
+      w7_q7: `
+        <svg viewBox="0 0 420 260" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <!-- Edges -->
+          <g stroke="currentColor" stroke-width="1.4">
+            <line x1="210" y1="35" x2="120" y2="85"/><line x1="210" y1="35" x2="300" y2="85"/>
+            <line x1="120" y1="115" x2="70" y2="155"/><line x1="120" y1="115" x2="165" y2="155"/>
+            <line x1="70" y1="185" x2="40" y2="225"/><line x1="70" y1="185" x2="105" y2="225"/>
+            <line x1="300" y1="115" x2="250" y2="155"/><line x1="300" y1="115" x2="345" y2="155"/>
+            <line x1="345" y1="185" x2="305" y2="225"/><line x1="345" y1="185" x2="385" y2="225"/>
+          </g>
+          <!-- Nodes -->
+          <g fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" class="dark:fill-slate-800">
+            <rect x="188" y="10" width="44" height="26" rx="4"/>
+            <rect x="98" y="85" width="44" height="28" rx="4"/>
+            <rect x="278" y="85" width="44" height="28" rx="4"/>
+            <rect x="48" y="155" width="44" height="28" rx="4"/>
+            <rect x="145" y="155" width="40" height="28" rx="4"/>
+            <rect x="230" y="155" width="40" height="28" rx="4"/>
+            <rect x="323" y="155" width="44" height="28" rx="4"/>
+            <rect x="20" y="225" width="40" height="26" rx="4"/>
+            <rect x="85" y="225" width="40" height="26" rx="4"/>
+            <rect x="285" y="225" width="40" height="26" rx="4"/>
+            <rect x="365" y="225" width="40" height="26" rx="4"/>
+          </g>
+          <g font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">
+            <text x="210" y="27">Q-1</text><text x="120" y="103">Q-2</text><text x="300" y="103">Q-3</text>
+            <text x="70" y="173">Q-4</text><text x="165" y="173">+1</text><text x="250" y="173">-1</text><text x="345" y="173">Q-5</text>
+            <text x="40" y="242">+1</text><text x="105" y="242">-1</text><text x="305" y="242">+1</text><text x="385" y="242">Q-6→±1</text>
+          </g>
+        </svg>`,
+
+      w7_q9: `
+        <svg viewBox="0 0 360 220" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <!-- Axes -->
+          <line x1="25" y1="150" x2="335" y2="150" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="130" y1="210" x2="130" y2="15" stroke="currentColor" stroke-width="1.2"/>
+          <!-- Solid decision boundary (slope 1/2) -->
+          <line x1="20" y1="205" x2="340" y2="45" stroke="currentColor" stroke-width="1.8"/>
+          <!-- Dashed normal -->
+          <line x1="40" y1="15" x2="175" y2="210" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <circle cx="130" cy="150" r="4" fill="currentColor"/>
+          <!-- Red (+1) mostly above-left -->
+          <g fill="#dc2626" stroke="currentColor">
+            <circle cx="70" cy="80" r="4.5"/><circle cx="35" cy="145" r="4.5"/><circle cx="85" cy="160" r="4.5"/>
+            <circle cx="155" cy="115" r="4.5"/><circle cx="175" cy="70" r="4.5"/><circle cx="240" cy="105" r="4.5"/>
+            <circle cx="305" cy="70" r="4.5"/>
+          </g>
+          <!-- Green (-1) mostly below-right -->
+          <g fill="#65a30d" stroke="currentColor">
+            <circle cx="80" cy="195" r="4.5"/><circle cx="155" cy="175" r="4.5"/><circle cx="195" cy="135" r="4.5"/>
+            <circle cx="230" cy="72" r="4.5"/><circle cx="240" cy="28" r="4.5"/><circle cx="275" cy="72" r="4.5"/>
+            <circle cx="290" cy="110" r="4.5"/>
+          </g>
+        </svg>`,
+
+      w7_q10: `
+        <svg viewBox="0 0 440 220" class="w-full max-w-lg h-auto text-slate-800 dark:text-slate-200">
+          <!-- Option-1 -->
+          <g transform="translate(10,10)">
+            <text x="95" y="12" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Option-1</text>
+            <line x1="15" y1="85" x2="185" y2="85" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="30" y1="95" x2="30" y2="20" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="30" y1="52" x2="175" y2="52" stroke="#4f46e5" stroke-width="2"/>
+          </g>
+          <!-- Option-2 -->
+          <g transform="translate(230,10)">
+            <text x="95" y="12" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Option-2</text>
+            <line x1="15" y1="85" x2="185" y2="85" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="30" y1="95" x2="30" y2="20" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="90" y1="85" x2="90" y2="22" stroke="#4f46e5" stroke-width="1.8"/>
+            <line x1="125" y1="85" x2="125" y2="22" stroke="#4f46e5" stroke-width="1.8"/>
+            <line x1="30" y1="62" x2="90" y2="62" stroke="#4f46e5" stroke-width="1.8"/>
+            <line x1="90" y1="45" x2="125" y2="45" stroke="#4f46e5" stroke-width="1.8"/>
+          </g>
+          <!-- Option-3 (Invalid slanted) -->
+          <g transform="translate(10,118)">
+            <text x="95" y="12" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Option-3</text>
+            <line x1="15" y1="85" x2="185" y2="85" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="30" y1="95" x2="30" y2="20" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="95" y1="85" x2="95" y2="22" stroke="#4f46e5" stroke-width="1.8"/>
+            <line x1="30" y1="55" x2="95" y2="22" stroke="#ef4444" stroke-width="1.8"/>
+            <line x1="30" y1="65" x2="95" y2="85" stroke="#ef4444" stroke-width="1.8"/>
+            <line x1="115" y1="85" x2="165" y2="22" stroke="#ef4444" stroke-width="1.8"/>
+          </g>
+          <!-- Option-4 -->
+          <g transform="translate(230,118)">
+            <text x="95" y="12" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Option-4</text>
+            <line x1="15" y1="85" x2="185" y2="85" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="30" y1="95" x2="30" y2="20" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="100" y1="85" x2="100" y2="22" stroke="#4f46e5" stroke-width="2"/>
+          </g>
+        </svg>`,
+
+      w9_q4: `
+        <svg viewBox="0 0 360 200" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <defs>
+            <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <line x1="20" y1="110" x2="340" y2="110" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="180" y1="190" x2="180" y2="15" stroke="currentColor" stroke-width="1.2"/>
+          <!-- Blue weight vector -->
+          <line x1="180" y1="110" x2="275" y2="110" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrB)"/>
+          <!-- Points -->
+          <g fill="currentColor">
+            <circle cx="95" cy="40" r="4"/><circle cx="105" cy="75" r="4.5"/><circle cx="145" cy="90" r="4"/>
+            <circle cx="120" cy="135" r="4"/><circle cx="80" cy="160" r="4"/>
+            <circle cx="255" cy="30" r="4"/><circle cx="270" cy="60" r="4"/><circle cx="285" cy="85" r="4"/>
+            <circle cx="220" cy="145" r="4.5"/><circle cx="245" cy="175" r="4"/>
+          </g>
+          <text x="82" y="78" font-size="13" font-weight="bold" fill="currentColor">x₁</text>
+          <text x="230" y="149" font-size="13" font-weight="bold" fill="currentColor">x₂</text>
+        </svg>`,
+
+      w9_q8: `
+        <svg viewBox="0 0 360 200" class="w-full max-w-md h-auto text-slate-800 dark:text-slate-200">
+          <line x1="20" y1="135" x2="340" y2="135" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="170" y1="190" x2="170" y2="15" stroke="currentColor" stroke-width="1.2"/>
+          <!-- Blue sigmoid -->
+          <path d="M 20 135 L 125 135 C 165 135, 165 35, 215 35 L 340 35" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+          <!-- Brown straight line -->
+          <line x1="135" y1="190" x2="235" y2="15" stroke="#92400e" stroke-width="2.5"/>
+          <!-- Magenta points (left) -->
+          <g fill="none" stroke="#c026d3" stroke-width="2.5">
+            <circle cx="65" cy="105" r="4"/><circle cx="85" cy="115" r="4"/><circle cx="105" cy="55" r="4"/>
+            <circle cx="105" cy="70" r="4"/><circle cx="145" cy="85" r="4"/>
+          </g>
+          <!-- Orange points (right) -->
+          <g fill="none" stroke="#f97316" stroke-width="2.5">
+            <circle cx="215" cy="85" r="4"/><circle cx="235" cy="55" r="4"/><circle cx="245" cy="105" r="4"/>
+            <circle cx="255" cy="70" r="4"/><circle cx="275" cy="48" r="4"/>
+          </g>
+        </svg>`,
+
+      w10_q8: `
+        <svg viewBox="0 0 440 230" class="w-full max-w-lg h-auto text-slate-800 dark:text-slate-200">
+          <line x1="220" y1="5" x2="220" y2="225" stroke="currentColor" stroke-width="1"/>
+          <line x1="5" y1="115" x2="435" y2="115" stroke="currentColor" stroke-width="1"/>
+          <!-- Dataset-1: U-shaped non-linear separable -->
+          <text x="15" y="20" font-size="11" font-weight="bold" fill="currentColor">Dataset-1</text>
+          <g fill="#65a30d" stroke="currentColor"><circle cx="65" cy="40" r="3.5"/><circle cx="95" cy="45" r="3.5"/><circle cx="125" cy="38" r="3.5"/><circle cx="155" cy="48" r="3.5"/><circle cx="110" cy="60" r="3.5"/></g>
+          <g fill="#dc2626" stroke="currentColor"><circle cx="30" cy="50" r="3.5"/><circle cx="45" cy="75" r="3.5"/><circle cx="80" cy="95" r="3.5"/><circle cx="120" cy="98" r="3.5"/><circle cx="165" cy="82" r="3.5"/><circle cx="190" cy="55" r="3.5"/></g>
+          <!-- Dataset-2: Linearly separable -->
+          <text x="235" y="20" font-size="11" font-weight="bold" fill="currentColor">Dataset-2</text>
+          <g fill="#65a30d" stroke="currentColor"><circle cx="275" cy="50" r="3.5"/><circle cx="305" cy="35" r="3.5"/><circle cx="330" cy="52" r="3.5"/><circle cx="350" cy="25" r="3.5"/><circle cx="290" cy="70" r="3.5"/></g>
+          <g fill="#dc2626" stroke="currentColor"><circle cx="310" cy="100" r="3.5"/><circle cx="345" cy="92" r="3.5"/><circle cx="375" cy="78" r="3.5"/><circle cx="395" cy="55" r="3.5"/><circle cx="410" cy="35" r="3.5"/></g>
+          <!-- Dataset-3: Linear with outliers -->
+          <text x="15" y="132" font-size="11" font-weight="bold" fill="currentColor">Dataset-3</text>
+          <g fill="#65a30d" stroke="currentColor"><circle cx="55" cy="160" r="3.5"/><circle cx="85" cy="150" r="3.5"/><circle cx="110" cy="165" r="3.5"/><circle cx="145" cy="195" r="3.5"/><circle cx="100" cy="205" r="3.5"/></g>
+          <g fill="#dc2626" stroke="currentColor"><circle cx="95" cy="138" r="3.5"/><circle cx="120" cy="190" r="3.5"/><circle cx="155" cy="175" r="3.5"/><circle cx="175" cy="150" r="3.5"/><circle cx="75" cy="212" r="3.5"/></g>
+          <!-- Dataset-4: Non-linear with outliers -->
+          <text x="235" y="132" font-size="11" font-weight="bold" fill="currentColor">Dataset-4</text>
+          <g fill="#65a30d" stroke="currentColor"><circle cx="285" cy="155" r="3.5"/><circle cx="315" cy="158" r="3.5"/><circle cx="350" cy="152" r="3.5"/><circle cx="385" cy="158" r="3.5"/><circle cx="315" cy="205" r="3.5"/></g>
+          <g fill="#dc2626" stroke="currentColor"><circle cx="250" cy="165" r="3.5"/><circle cx="268" cy="190" r="3.5"/><circle cx="300" cy="200" r="3.5"/><circle cx="355" cy="198" r="3.5"/><circle cx="395" cy="180" r="3.5"/><circle cx="330" cy="145" r="3.5"/></g>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 3. COMMON DATA GROUPS
+    // =========================================================================
+    const COMMON_DATA = {
+      w1_2_5: {
+        title: 'Questions 2 to 5',
+        html: `<p>Consider a point $P=(2,5)$ and a line $L$ passing through the origin $O=(0,0)$. The point $R=(1,1)$ lies on the line $L$. We use the notation $w = \\vec{OR} = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$ and $x = \\vec{OP} = \\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}$.</p>
+               <div class="rounded-xl bg-white dark:bg-slate-900 p-3 border border-amber-200 dark:border-amber-800/50 flex justify-center">${DIAGRAMS.w1_q2_5}</div>`
+      },
+      w1_8_9: {
+        title: 'Questions 8 to 9',
+        html: `<p>Consider a dataset that has 8 points in $\\mathbb{R}^2$: $(-3,0), (-2,1), (-2,0), (-1,0), (1,0), (2,0), (2,-1), (3,0)$.</p>
+               <div class="rounded-xl bg-white dark:bg-slate-900 p-3 border border-amber-200 dark:border-amber-800/50 flex justify-center">${DIAGRAMS.w1_q8_9}</div>`
+      },
+      w2_1_2: {
+        title: 'Questions 1 & 2',
+        html: `<p>A function $k: \\mathbb{R}^d \\times \\mathbb{R}^d \\to \\mathbb{R}$ is defined as $k(x_1, x_2) = x_1^T x_2$.</p>`
+      },
+      w4_7_9: {
+        title: 'Questions 7 to 9',
+        html: `<p>We wish to fit a GMM with $K=2$ for a dataset having 4 points ($x_1=1, x_2=2, x_3=3, x_4=4$). At step $t$: $\\pi_1 = 0.3, \\pi_2 = 0.7, \\mu_1 = 2, \\sigma_1^2 = 1, \\mu_2 = 3, \\sigma_2^2 = 1$. Gaussian densities $f(x_i | z_i = k)$:</p>
+               <div class="overflow-x-auto"><table class="w-full max-w-md text-xs border border-amber-300 dark:border-amber-800 rounded-lg overflow-hidden">
+                 <thead class="bg-amber-100 dark:bg-amber-900/40"><tr><th class="px-3 py-1.5 text-left">$x_i$</th><th class="px-3 py-1.5 text-left">$f(x_i \\mid z_i=1)$</th><th class="px-3 py-1.5 text-left">$f(x_i \\mid z_i=2)$</th></tr></thead>
+                 <tbody class="divide-y divide-amber-200 dark:divide-amber-800/50 bg-white dark:bg-slate-900">
+                   <tr><td class="px-3 py-1">1</td><td class="px-3 py-1">0.242</td><td class="px-3 py-1">0.054</td></tr>
+                   <tr><td class="px-3 py-1">2</td><td class="px-3 py-1">0.399</td><td class="px-3 py-1">0.242</td></tr>
+                   <tr><td class="px-3 py-1">3</td><td class="px-3 py-1">0.242</td><td class="px-3 py-1">0.399</td></tr>
+                   <tr><td class="px-3 py-1">4</td><td class="px-3 py-1">0.054</td><td class="px-3 py-1">0.242</td></tr>
+                 </tbody>
+               </table></div>`
+      },
+      w5_3_4: {
+        title: 'Questions 3 & 4',
+        html: `<p>Consider the following dataset with one feature: $(x_1 = -1, y = 5)$, $(x_1 = 0, y = 7)$, $(x_1 = 1, y = 6)$.</p>`
+      },
+      w5_6_7: {
+        title: 'Questions 6 & 7',
+        html: `<p>Kernel regression with a polynomial kernel of degree 2 ($k(x,z) = (1 + x^T z)^2$) is applied on a dataset $(X, y)$. Let the weight vector be $w = X[0.3, 1.6, 4.2, -0.5, 0.9]^T$.</p>`
+      },
+      w7_4_6: {
+        title: 'Questions 4 to 6',
+        html: `<p>Consider a decision tree split at node $Q1$ into $L1$ (Yes) and $L2$ (No). Distribution of points and labels (use $\\log_2$ for entropy):</p>
+               <div class="overflow-x-auto"><table class="w-full max-w-md text-xs border border-amber-300 dark:border-amber-800 rounded-lg overflow-hidden">
+                 <thead class="bg-amber-100 dark:bg-amber-900/40"><tr><th class="px-3 py-1.5 text-left">Node</th><th class="px-3 py-1.5 text-left">Class 0</th><th class="px-3 py-1.5 text-left">Class 1</th><th class="px-3 py-1.5 text-left">Total</th></tr></thead>
+                 <tbody class="divide-y divide-amber-200 dark:divide-amber-800/50 bg-white dark:bg-slate-900">
+                   <tr><td class="px-3 py-1 font-semibold">Q1</td><td class="px-3 py-1">100</td><td class="px-3 py-1">100</td><td class="px-3 py-1">200</td></tr>
+                   <tr><td class="px-3 py-1 font-semibold">L1</td><td class="px-3 py-1">50</td><td class="px-3 py-1">30</td><td class="px-3 py-1">80</td></tr>
+                   <tr><td class="px-3 py-1 font-semibold">L2</td><td class="px-3 py-1">50</td><td class="px-3 py-1">70</td><td class="px-3 py-1">120</td></tr>
+                 </tbody>
+               </table></div>`
+      },
+      w8_6_7: {
+        title: 'Questions 6 & 7',
+        html: `<p>Binary classification dataset with Gaussian features $(f_1, f_2, y)$: $(0.5, 1.3, 1)$, $(0.7, 1.1, 1)$, $(1.3, 2.0, 0)$, $(2.3, 2.4, 0)$.</p>`
+      },
+      w8_9_10: {
+        title: 'Questions 9 & 10',
+        html: `<p>A Naive Bayes algorithm on a binary classification dataset in $\\{0,1\\}^2$ yields: $\\hat{p} = P(y=1) = 0.3$, $\\hat{p}_1^0 = 0.2$, $\\hat{p}_2^0 = 0.3$, $\\hat{p}_1^1 = 0.1$, $\\hat{p}_2^1 = 0.02$.</p>`
+      },
+      w10_2_4: {
+        title: 'Questions 2 to 4',
+        html: `<p>Training dataset for hard-margin SVM in $\\mathbb{R}^2$ with $w = [w_1, w_2]^T$: (1) $(1,0, y=1)$, (2) $(-1,0, y=-1)$, (3) $(5,4, y=1)$, (4) $(-5,-4, y=-1)$.</p>`
+      },
+      w10_6_7: {
+        title: 'Questions 6 & 7',
+        html: `<p>Kernel-SVM with $\\phi(x) = [1, x_1^2, x_2^2, \\sqrt{2}x_1 x_2, \\sqrt{2}x_1, \\sqrt{2}x_2]^T$ and optimal weight vector $w^* = [-25, 1, 1, 0, 0, 0]^T$.</p>`
+      }
+    };
+
+    // =========================================================================
+    // 4. COMPLETE 97-QUESTION BANK (WEEKS 1 TO 10)
+    // =========================================================================
+    const QUESTIONS = [
+      // -------------------- WEEK 1 (11 Qs) --------------------
+      {
+        id: 'W1-Q1', week: 1, type: 'msq',
+        text: 'Consider a point $x = \\begin{bmatrix} 1 \\\\ -1 \\end{bmatrix}$ and a line passing through the origin represented by the vector $w = \\begin{bmatrix} 3 \\\\ 3 \\end{bmatrix}$. What can you say about (1) the projection of $x$ onto the line, and (2) the residue?',
+        options: [
+          'The residue is equal to the zero vector.',
+          'The residue is equal to the vector $x$.',
+          'The projection is the zero vector.',
+          'The projection is equal to the vector $x$.'
+        ],
+        answer: [1, 2],
+        explanation: '$x^T w = 1(3) + (-1)(3) = 0$, so $x \\perp w$. Thus the projection onto $w$ is the zero vector, and the residue $x - \\text{proj} = x$.'
+      },
+      {
+        id: 'W1-Q2', week: 1, type: 'mcq', commonData: 'w1_2_5',
+        text: 'Consider the following statements:<br>Statement-1: The projection of $x$ on the line $L$ is given by $(x^T w)w$<br>Statement-2: The projection of $x$ on the line $L$ is given by $(x^T w)x$<br>Statement-3: The projection of $x$ on the line $L$ is given by $(x^T x)w$<br>Statement-4: The projection of $x$ on the line $L$ is given by $w^T x$<br>Which of the above statements is true?',
+        options: ['Statement-1', 'Statement-2', 'Statement-3', 'Statement-4', 'None of these statements are true.'],
+        answer: 4,
+        explanation: '$w = [1, 1]^T$ is not a unit vector ($\\|w\\|^2 = 2$). The projection formula is $\\frac{x^T w}{\\|w\\|^2} w$, so none of the four statements is true.'
+      },
+      {
+        id: 'W1-Q3', week: 1, type: 'numeric', commonData: 'w1_2_5',
+        text: 'Find the length of the projection of $x$ on the line $L$. Enter your answer correct to two decimal places.',
+        answer: 4.95, tolerance: 0.02,
+        explanation: 'Length $= \\frac{|x^T w|}{\\|w\\|} = \\frac{2(1) + 5(1)}{\\sqrt{1^2 + 1^2}} = \\frac{7}{\\sqrt{2}} \\approx 4.95$.'
+      },
+      {
+        id: 'W1-Q4', week: 1, type: 'mcq', commonData: 'w1_2_5',
+        text: 'Find the residue after projecting $x$ on the line $L$.',
+        options: [
+          '$\\begin{bmatrix} 3.5 \\\\ 3.5 \\end{bmatrix}$',
+          '$\\begin{bmatrix} -1.5 \\\\ 1.5 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 1 \\\\ 4 \\end{bmatrix}$'
+        ],
+        answer: 1,
+        explanation: 'Projection $= \\frac{7}{2}\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 3.5 \\\\ 3.5 \\end{bmatrix}$. Residue $= x - \\text{proj} = \\begin{bmatrix} 2 - 3.5 \\\\ 5 - 3.5 \\end{bmatrix} = \\begin{bmatrix} -1.5 \\\\ 1.5 \\end{bmatrix}$.'
+      },
+      {
+        id: 'W1-Q5', week: 1, type: 'numeric', commonData: 'w1_2_5',
+        text: 'Find the reconstruction error for this point. Enter your answer correct to two decimal places.',
+        answer: 4.5, tolerance: 0.02,
+        explanation: 'Reconstruction error $= \\|\\text{residue}\\|^2 = (-1.5)^2 + (1.5)^2 = 2.25 + 2.25 = 4.50$.'
+      },
+      {
+        id: 'W1-Q6', week: 1, type: 'mcq', diagram: 'w1_q6',
+        text: 'Consider the following two images of points in 2D space. The red line segments in one of the images represent the lengths of the residues after projecting the points on the line $L$. Which image is it?',
+        options: ['Image-1', 'Image-2'],
+        answer: 0,
+        explanation: 'In orthogonal projection onto line $L$, the residue vector is always perpendicular to $L$ (shortest distance from each point to $L$), as shown in Image-1.'
+      },
+      {
+        id: 'W1-Q7', week: 1, type: 'numeric',
+        text: 'Consider a dataset that has 1000 samples, where each sample belongs to $\\mathbb{R}^{30}$. PCA is run on this dataset and the top 4 principal components are retained, the rest being discarded. If it takes one unit of memory to store a real number, find the percentage decrease in storage space of the dataset by moving to its compressed representation. Enter your answer correct to two decimal places; it should lie in the range [0, 100].',
+        answer: 86.27, tolerance: 0.45,
+        explanation: 'Original storage $= 1000 \\times 30 = 30{,}000$. Compressed storage $= 1000 \\times 4 + 4 \\times 30 = 4{,}120$. Decrease $= \\frac{30000 - 4120}{30000} \\times 100\\% \\approx 86.27\\%$.'
+      },
+      {
+        id: 'W1-Q8', week: 1, type: 'mcq', commonData: 'w1_8_9',
+        text: 'Find the covariance matrix of this dataset.',
+        options: [
+          '$\\begin{bmatrix} 4.5 & -0.5 \\\\ -0.5 & 0.25 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 36 & -4 \\\\ -4 & 2 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$'
+        ],
+        answer: 0,
+        explanation: 'Mean is $(0,0)$. $C = \\frac{1}{8}XX^T = \\frac{1}{8}\\begin{bmatrix} 36 & -4 \\\\ -4 & 2 \\end{bmatrix} = \\begin{bmatrix} 4.5 & -0.5 \\\\ -0.5 & 0.25 \\end{bmatrix}$.'
+      },
+      {
+        id: 'W1-Q9', week: 1, type: 'numeric', commonData: 'w1_8_9',
+        text: 'If PCA is run on this dataset, find the variance of the dataset along the first principal component. The eigenvectors of the covariance matrix are $\\begin{bmatrix} 0.993 \\\\ -0.115 \\end{bmatrix}$ and $\\begin{bmatrix} -0.115 \\\\ -0.993 \\end{bmatrix}$. Enter your answer correct to two decimal places.',
+        answer: 4.56, tolerance: 0.04,
+        explanation: 'Variance along the first PC equals the largest eigenvalue $\\lambda_1 = w_1^T C w_1 = \\frac{4.75 + \\sqrt{19.0625}}{2} \\approx 4.56$.'
+      },
+      {
+        id: 'W1-Q10', week: 1, type: 'numeric',
+        text: 'Consider a dataset of 100 points in $\\mathbb{R}^5$. The eigenvalues of the covariance matrix are: $3.2, 1.5, 0.2, 0.01, 0.001$. If we run PCA and retain the top-$k$ principal components, what is a good choice of $k$ using the lecture heuristic (retaining $\\ge 95\\%$ variance)?',
+        answer: 2, tolerance: 0,
+        explanation: 'Total variance $= 4.911$. Top 2 eigenvalues capture $(3.2 + 1.5)/4.911 \\approx 95.7\\% \\ge 95\\%$, so $k = 2$.'
+      },
+      {
+        id: 'W1-Q11', week: 1, type: 'msq', diagram: 'w1_q11',
+        text: 'PCA is run on a 2-feature dataset. The resulting principal components are $w_1$ and $w_2$. Points are represented in this new coordinate system (first coordinate along $w_1$, second along $w_2$). What are the signs of the coordinates for points $P$ and $Q$?',
+        options: [
+          '$P: (-\\text{ve}, -\\text{ve})$',
+          '$P: (-\\text{ve}, +\\text{ve})$',
+          '$Q: (+\\text{ve}, +\\text{ve})$',
+          '$Q: (+\\text{ve}, -\\text{ve})$'
+        ],
+        answer: [1, 3],
+        explanation: 'Projecting onto $w_1$ and $w_2$: $P$ lies on the negative side of $w_1$ and positive side of $w_2$; $Q$ lies on the positive side of $w_1$ and negative side of $w_2$.'
+      },
+
+      // -------------------- WEEK 2 (10 Qs) --------------------
+      {
+        id: 'W2-Q1', week: 2, type: 'mcq', commonData: 'w2_1_2',
+        text: 'Is $k$ a valid kernel?',
+        options: ['Yes', 'No'],
+        answer: 0,
+        explanation: 'It is the standard inner product (linear kernel) corresponding to the identity feature map $\\phi(x) = x$.'
+      },
+      {
+        id: 'W2-Q2', week: 2, type: 'mcq', commonData: 'w2_1_2',
+        text: 'If $k$ is a valid kernel, we apply it to a 3D dataset to run Kernel PCA. Select the correct option.',
+        options: [
+          'We cannot run PCA as $k$ is not a valid kernel.',
+          'It will be the same as PCA with no kernel.',
+          'It will be the same as polynomial transformation of degree 2 then PCA.',
+          'It will be the same as polynomial transformation of degree 3 then PCA.'
+        ],
+        answer: 1,
+        explanation: 'A linear kernel $k(x_1, x_2) = x_1^T x_2$ performs Kernel PCA in the original feature space, which is equivalent to standard PCA.'
+      },
+      {
+        id: 'W2-Q3', week: 2, type: 'msq',
+        text: 'Consider ten data points lying on a curve of degree two in a 2D space. We run Kernel PCA with a polynomial kernel of degree two on the same data points. Choose the correct options.',
+        options: [
+          'The transformed data points will lie on a 5-dimensional subspace of $\\mathbb{R}^6$.',
+          'The transformed data points will lie on a 6-dimensional subspace of $\\mathbb{R}^{10}$.',
+          'There will be some $w \\in \\mathbb{R}^6$ that all of the data points are orthogonal to.',
+          'There will be some $w \\in \\mathbb{R}^{10}$ that all of the data points are orthogonal to.'
+        ],
+        answer: [0, 2],
+        explanation: 'Degree-2 polynomial kernel maps $\\mathbb{R}^2 \\to \\mathbb{R}^6$. A degree-2 curve satisfies $w^T \\phi(x) = 0$ for some non-zero $w \\in \\mathbb{R}^6$, meaning all mapped points are orthogonal to $w$ and lie in a 5D subspace of $\\mathbb{R}^6$.'
+      },
+      {
+        id: 'W2-Q4', week: 2, type: 'mcq',
+        text: 'Which of the following matrices cannot be an appropriate kernel matrix $K = X^T X$ for some data matrix $X$?',
+        options: [
+          '$\\begin{bmatrix} 8 & 1 \\\\ 1 & 8 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 1 & 8 \\\\ 8 & 1 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 8 & -1 \\\\ -1 & 8 \\end{bmatrix}$'
+        ],
+        answer: 1,
+        explanation: '$K = X^T X$ must be symmetric positive semi-definite. $\\begin{bmatrix} 1 & 8 \\\\ 8 & 1 \\end{bmatrix}$ has determinant $1 - 64 = -63 < 0$ (eigenvalues $9$ and $-7$), so it is not PSD.'
+      },
+      {
+        id: 'W2-Q5', week: 2, type: 'mcq',
+        text: 'A function $k: \\mathbb{R}^2 \\times \\mathbb{R}^2 \\to \\mathbb{R}$ is defined as $k(x_1, x_2) = (x_1^T x_2)^2$. Is $k$ a valid kernel?',
+        options: ['Yes', 'No'],
+        answer: 0,
+        explanation: 'It is the homogeneous polynomial kernel of degree 2, with $\\phi(x) = [x_1^2, \\sqrt{2}x_1 x_2, x_2^2]^T$.'
+      },
+      {
+        id: 'W2-Q6', week: 2, type: 'mcq',
+        text: 'Kernel PCA was run on the four data points $[1,2]^T, [2,3]^T, [2,-3]^T, [4,4]^T$ with the polynomial kernel of degree 2. What will be the shape of the matrix $K$?',
+        options: ['$2 \\times 2$', '$4 \\times 4$', '$6 \\times 6$', 'None of the above'],
+        answer: 1,
+        explanation: 'For $n = 4$ data points, the Gram/kernel matrix $K$ has shape $n \\times n = 4 \\times 4$.'
+      },
+      {
+        id: 'W2-Q7', week: 2, type: 'mcq',
+        text: 'Find the element at index $(2, 3)$ of the matrix $K$ defined in Q6 (1-indexed, points in the same order, using $k(x,y) = (1 + x^T y)^2$).',
+        options: ['$-4$', '$16$', '$13$', '$196$'],
+        answer: 1,
+        explanation: '$x_2 = [2,3]^T$, $x_3 = [2,-3]^T$. $x_2^T x_3 = 4 - 9 = -5$. $K_{2,3} = (1 + (-5))^2 = (-4)^2 = 16$.'
+      },
+      {
+        id: 'W2-Q8', week: 2, type: 'numeric',
+        text: 'A dataset containing 200 examples in 4-dimensional space has been transformed into a higher-dimensional space using the polynomial kernel of degree 2, $k(x,y) = (1 + x^T y)^2$. What is the dimension of the transformed feature space?',
+        answer: 15, tolerance: 0,
+        explanation: 'Dimension is $\\binom{d + p}{p} = \\binom{4 + 2}{2} = \\binom{6}{2} = 15$.'
+      },
+      {
+        id: 'W2-Q9', week: 2, type: 'mcq',
+        text: 'Let $x_1, \\dots, x_n$ be $d$-dimensional data points ($d > n$) and $X \\in \\mathbb{R}^{d \\times n}$. The $k^{\\text{th}}$ largest eigenvalue and corresponding unit eigenvector of $X^T X$ are $\\lambda$ and $\\alpha_k$, respectively. What is the projection of $x_i$ on the $k^{\\text{th}}$ principal component?',
+        options: [
+          '$x_i^T \\alpha_k$',
+          '$\\dfrac{x_i^T \\alpha_k}{\\lambda}$',
+          '$\\dfrac{x_i^T X \\alpha_k}{\\sqrt{\\lambda}}$',
+          '$\\dfrac{x_i^T X \\alpha_k}{\\sqrt{n\\lambda}}$'
+        ],
+        answer: 2,
+        explanation: 'The unit $k^{\\text{th}}$ principal component is $w_k = \\frac{X\\alpha_k}{\\sqrt{\\lambda}}$, so the projection is $x_i^T w_k = \\frac{x_i^T X \\alpha_k}{\\sqrt{\\lambda}}$.'
+      },
+      {
+        id: 'W2-Q10', week: 2, type: 'mcq',
+        text: 'Let $k_1$ and $k_2$ be two valid kernels. Is $3k_1 + 5k_2$ a valid kernel?',
+        options: ['Yes', 'No'],
+        answer: 0,
+        explanation: 'Any non-negative linear combination of valid kernels is a valid kernel (preserves positive semi-definiteness).'
+      },
+
+      // -------------------- WEEK 3 (10 Qs) --------------------
+      {
+        id: 'W3-Q1', week: 3, type: 'mcq',
+        text: 'What is the correct relationship among the three quantities in Lloyd\'s algorithm (assuming non-convergence at iteration $t$)?<br>(1) $\\sum_{i=1}^n \\|x_i - \\mu_{z_i^t}^t\\|^2$, &nbsp; (2) $\\sum_{i=1}^n \\|x_i - \\mu_{z_i^{t+1}}^t\\|^2$, &nbsp; (3) $\\sum_{i=1}^n \\|x_i - \\mu_{z_i^{t+1}}^{t+1}\\|^2$.',
+        options: ['$(1) > (2) < (3)$', '$(1) < (2) < (3)$', '$(1) > (2) > (3)$', '$(1) < (2) > (3)$'],
+        answer: 2,
+        explanation: 'Re-assigning points to closer centroids reduces the objective from (1) to (2); updating centroids to cluster means further reduces it from (2) to (3).'
+      },
+      {
+        id: 'W3-Q2', week: 3, type: 'mcq',
+        text: 'In iteration $t$ of Lloyd\'s algorithm, partition $P^t$ updates to $P^{t+1}$. How can we say $P^{t+1}$ is better than $P^t$?',
+        options: [
+          'The objective function for $P^{t+1}$ is more than that for $P^t$.',
+          'The objective function for $P^{t+1}$ is lesser than that for $P^t$.',
+          'The objective function for $P^{t+1}$ and $P^t$ should be the same.'
+        ],
+        answer: 1,
+        explanation: 'K-means minimizes the within-cluster sum of squared distances, so a lower objective value is better.'
+      },
+      {
+        id: 'W3-Q3', week: 3, type: 'mcq',
+        text: 'With respect to Lloyd\'s algorithm, choose the correct statement:',
+        options: [
+          'At the end of k-means, the objective function settles in a local minima and reaching global minima may not be guaranteed.',
+          'At the end of k-means, the objective function always settles in the global minima.',
+          'The clusters produced by K-means are optimal.',
+          'If resources are limited and the dataset is huge, it is always better to prefer K-means over K-means++.',
+          'In practice, $k$ should be as large as possible.'
+        ],
+        answer: 0,
+        explanation: 'Lloyd\'s algorithm monotonically decreases a non-convex objective, guaranteeing convergence to a local minimum, not necessarily the global minimum.'
+      },
+      {
+        id: 'W3-Q4', week: 3, type: 'mcq', diagram: 'w3_q4',
+        text: 'Consider two cluster centres $\\mu_1 = (-50, 40)$ and $\\mu_2 = (30, 20)$ corresponding to clusters $C_1$ and $C_2$, and four lines $l_1, l_2, l_3, l_4$ where $l_3$ is the perpendicular bisector of the segment connecting $\\mu_1$ and $\\mu_2$. Where would data points falling in cluster $C_1$ lie?',
+        options: ['To the left of $l_1$', 'Between $l_1$ and $l_2$', 'Between $l_3$ and $l_4$', 'To the left of $l_3$', 'To the left of $l_2$'],
+        answer: 3,
+        explanation: 'The decision boundary between two cluster centers in K-means is their perpendicular bisector ($l_3$). Points closer to $\\mu_1$ lie to the left of $l_3$.'
+      },
+      {
+        id: 'W3-Q5', week: 3, type: 'mcq', diagram: 'w3_q5',
+        text: 'Which of the following best represents a valid Voronoi diagram for K-means with $K=3$? (Dots represent cluster centres.)',
+        options: ['IMAGE-1', 'IMAGE-2', 'IMAGE-3', 'IMAGE-4'],
+        answer: 3,
+        explanation: 'Each edge of a Voronoi diagram must be the perpendicular bisector of the line segment joining the two neighboring cluster centres, which holds only in IMAGE-4.'
+      },
+      {
+        id: 'W3-Q6', week: 3, type: 'mcq', diagram: 'w3_q6',
+        text: 'Consider data points arranged in two concentric circles (inner radius 0.5, outer radius 1.0). If K-means is applied with $k=2$, which clustering is expected?',
+        options: ['Image-1', 'Image-2'],
+        answer: 1,
+        explanation: 'K-means partitions space using linear Voronoi boundaries (hyperplanes), so it cannot separate concentric circles and instead slices both rings linearly (Image-2).'
+      },
+      {
+        id: 'W3-Q7', week: 3, type: 'mcq',
+        text: 'In the initialization step of k-means++, the squared distances from the closest mean for 10 points $x_1, \\dots, x_{10}$ are: $25, 67, 89, 24, 56, 78, 90, 85, 35, 95$. Which point has the highest probability of getting chosen as the next mean and what is that probability?',
+        options: ['$x_4, 0.24$', '$x_4, 0.037$', '$x_{10}, 0.95$', '$x_{10}, 0.1475$'],
+        answer: 3,
+        explanation: 'Sum of squared distances $= 644$. The largest is $x_{10}$ with $95$, giving probability $95 / 644 \\approx 0.1475$.'
+      },
+      {
+        id: 'W3-Q8', week: 3, type: 'mcq',
+        text: 'Consider 7 data points: $(0,4), (4,0), (2,2), (4,4), (6,6), (5,5), (9,9)$. After the first iteration of K-means ($k=3$), clusters are $C_1 = \\{(2,2),(4,4),(6,6)\\}$, $C_2 = \\{(0,4),(4,0)\\}$, $C_3 = \\{(5,5),(9,9)\\}$. After the second iteration, which cluster is $(2,2)$ expected to move to?',
+        options: ['$C_1$', '$C_2$', '$C_3$', "Can't say, it is not deterministic."],
+        answer: 1,
+        explanation: 'New means are $\\mu_1 = (4,4)$, $\\mu_2 = (2,2)$, $\\mu_3 = (7,7)$. The point $(2,2)$ has distance $0$ to $\\mu_2$, so it moves to $C_2$.'
+      },
+      {
+        id: 'W3-Q9', week: 3, type: 'mcq',
+        text: 'Which of the following statements are True?<br>1. K-means is sensitive to cluster center initializations.<br>2. Bad initialization can lead to poor convergence speed.<br>3. Bad initialization can lead to bad overall clustering.',
+        options: ['1 and 3', '1 and 2', '2 and 3', '1, 2, and 3'],
+        answer: 3,
+        explanation: 'All three are well-known properties of Lloyd\'s K-means algorithm.'
+      },
+      {
+        id: 'W3-Q10', week: 3, type: 'mcq',
+        text: 'If a dataset has two features $x_1$ and $x_2$, which of the following are true for K-means clustering with $k=3$?<br>1. If $x_1$ and $x_2$ have a correlation of 1, the cluster centres will be in a straight line.<br>2. If $x_1$ and $x_2$ have a correlation of 0, the cluster centres will be in a straight line.',
+        options: ['1', '2', "None of these. Correlation does not affect cluster centres' position."],
+        answer: 0,
+        explanation: 'Correlation $= 1$ means all data points lie on a straight line, so every cluster mean (a convex combination of points on that line) also lies on the same straight line.'
+      },
+
+      // -------------------- WEEK 4 (11 Qs) --------------------
+      {
+        id: 'W4-Q1', week: 4, type: 'mcq',
+        text: 'Consider a dataset with 10 zeros and 5 ones. What is the likelihood function assuming a $\\text{Bernoulli}(p)$ model where $p = P(x=1)$?',
+        options: ['$p^{15}$', '$(1-p)^{15}$', '$p^{10}(1-p)^5$', '$p^5(1-p)^{10}$'],
+        answer: 3,
+        explanation: 'Likelihood $L(p) = \\prod p^{x_i}(1-p)^{1-x_i} = p^5 (1-p)^{10}$.'
+      },
+      {
+        id: 'W4-Q2', week: 4, type: 'numeric',
+        text: 'In the previous question (10 zeros and 5 ones), what is the maximum likelihood estimate $\\hat{p}_{ML}$? Enter your answer correct to two decimal places.',
+        answer: 0.33, tolerance: 0.01,
+        explanation: '$\\hat{p}_{ML} = \\frac{5}{15} \\approx 0.33$.'
+      },
+      {
+        id: 'W4-Q3', week: 4, type: 'mcq',
+        text: 'Consider a dataset with a single feature $x$ and frequencies: $(-1: 1), (0: 1), (2: 4), (4: 2), (5: 2)$. If we use a Gaussian distribution to model this data, find the MLE of the mean.',
+        options: ['$2$', '$0$', '$2.5$', 'The mean cannot be computed as the variance is not specified.'],
+        answer: 2,
+        explanation: 'Total points $n = 10$. Sample mean $= \\frac{-1(1)+0(1)+2(4)+4(2)+5(2)}{10} = \\frac{25}{10} = 2.5$.'
+      },
+      {
+        id: 'W4-Q4', week: 4, type: 'mcq',
+        text: 'Consider a Beta prior $p \\sim \\text{Beta}(3, 2)$ for a Bernoulli parameter $p$. The dataset has 15 ones and 10 zeros. What is the posterior distribution?',
+        options: ['$\\text{Beta}(3,2)$', '$\\text{Beta}(13,17)$', '$\\text{Beta}(18,12)$', '$\\text{Beta}(17,11)$'],
+        answer: 2,
+        explanation: 'Posterior is $\\text{Beta}(\\alpha + \\text{ones}, \\beta + \\text{zeros}) = \\text{Beta}(3+15, 2+10) = \\text{Beta}(18, 12)$.'
+      },
+      {
+        id: 'W4-Q5', week: 4, type: 'numeric',
+        text: 'In the previous question ($\\text{Beta}(18,12)$ posterior), we use the expected value of the posterior as a point estimate for $p$. What is $p$? Enter correct to two decimal places.',
+        answer: 0.6, tolerance: 0.01,
+        explanation: '$E[\\text{Beta}(18, 12)] = \\frac{18}{18+12} = \\frac{18}{30} = 0.60$.'
+      },
+      {
+        id: 'W4-Q6', week: 4, type: 'mcq', diagram: 'w4_q6',
+        text: 'Consider the symmetric Beta prior $f(p)$ centered at $p=0.5$ and the symmetric Beta posterior centered at $p=0.5$ after observing 10 data points. Which observed dataset could correspond to this?',
+        options: [
+          '$\\{1,1,0,1,1,0,1,1,1,1\\}$',
+          '$\\{0,1,0,0,1,0,0,0,0,0\\}$',
+          '$\\{1,1,0,1,0,0,0,1,1,0\\}$'
+        ],
+        answer: 2,
+        explanation: 'Because both prior and posterior are symmetric around $p=0.5$, the observed data must have an equal number of 1s and 0s (5 ones and 5 zeros).'
+      },
+      {
+        id: 'W4-Q7', week: 4, type: 'numeric', commonData: 'w4_7_9',
+        text: 'What is the value of $\\lambda_k^i$ for $i=1$ and $k=2$ after the E-step? Enter correct to three decimal places.',
+        answer: 0.342, tolerance: 0.002,
+        explanation: '$\\lambda_2^1 = \\frac{0.7 \\times 0.054}{0.3 \\times 0.242 + 0.7 \\times 0.054} = \\frac{0.0378}{0.1104} \\approx 0.342$.'
+      },
+      {
+        id: 'W4-Q8', week: 4, type: 'mcq', commonData: 'w4_7_9',
+        text: 'Using $\\lambda_k^i$ for hard-clustering ($z_i = \\arg\\max_k \\lambda_k^i$), what is $z = [z_1, z_2, z_3, z_4]^T$?',
+        options: ['$[1,1,1,1]^T$', '$[2,2,2,2]^T$', '$[1,1,2,2]^T$', '$[1,2,2,2]^T$'],
+        answer: 3,
+        explanation: 'Comparing $\\pi_1 f_1$ vs $\\pi_2 f_2$: $i=1$ ($0.0726 > 0.0378 \\to 1$), $i=2$ ($0.1197 < 0.1694 \\to 2$), $i=3 \\to 2$, $i=4 \\to 2$.'
+      },
+      {
+        id: 'W4-Q9', week: 4, type: 'numeric', commonData: 'w4_7_9',
+        text: 'What is the value of $\\mu_1$ after the M-step? Enter correct to three decimal places.',
+        answer: 1.796, tolerance: 0.01,
+        explanation: '$\\lambda_1 = [0.658, 0.414, 0.206, 0.087]$. $\\mu_1 = \\frac{1(0.658)+2(0.414)+3(0.206)+4(0.087)}{0.658+0.414+0.206+0.087} = \\frac{2.452}{1.365} \\approx 1.796$.'
+      },
+      {
+        id: 'W4-Q10', week: 4, type: 'numeric',
+        text: 'A GMM is fit for 5 points with $\\lambda_k^1=0.3, \\lambda_k^2=0.1, \\lambda_k^3=0.4, \\lambda_k^4=0.8, \\lambda_k^5=0.2$. What is the estimate of $\\pi_k$ after the M-step? Enter correct to two decimal places.',
+        answer: 0.36, tolerance: 0.01,
+        explanation: '$\\pi_k = \\frac{1}{5}(0.3 + 0.1 + 0.4 + 0.8 + 0.2) = \\frac{1.8}{5} = 0.36$.'
+      },
+      {
+        id: 'W4-Q11', week: 4, type: 'mcq',
+        text: 'What is the value of $\\sum_{i=1}^{100} \\sum_{k=1}^3 \\lambda_k^i$ after the E-step at time-step $t$?',
+        options: ['$3$', '$100$', '$103$', '$300$', '$1$', 'Depends on time-step $t$'],
+        answer: 1,
+        explanation: 'For each data point $i$, $\\sum_{k=1}^3 \\lambda_k^i = 1$. Summing over 100 points gives $100$.'
+      },
+
+      // -------------------- WEEK 5 (10 Qs) --------------------
+      {
+        id: 'W5-Q1', week: 5, type: 'mcq',
+        text: 'Model 1 has Training error $= 0.9$, Test error $= 0.1$. Model 2 has Training error $= 0.1$, Test error $= 10$. Which model would you select?',
+        options: ['Model 1', 'Model 2'],
+        answer: 0,
+        explanation: 'Model 1 generalizes far better (much lower test error); Model 2 is severely overfitting.'
+      },
+      {
+        id: 'W5-Q2', week: 5, type: 'mcq',
+        text: 'Consider a constant model $h(x_i) = \\bar{y}$ where $\\bar{y}$ is the mean of all training labels. Which error function always gives zero training error for this model?',
+        options: [
+          '$\\sum_{i=1}^n (h(x_i) - y_i)^2$',
+          '$\\sum_{i=1}^n |h(x_i) - y_i|$',
+          '$\\sum_{i=1}^n (h(x_i) - y_i)$',
+          '$\\sum_{i=1}^n (h(x_i) - y_i)^3$'
+        ],
+        answer: 2,
+        explanation: '$\\sum_{i=1}^n (\\bar{y} - y_i) = n\\bar{y} - \\sum y_i = 0$ identically.'
+      },
+      {
+        id: 'W5-Q3', week: 5, type: 'numeric', commonData: 'w5_3_4',
+        text: 'Fit $y_i = w^T x_i$ with initial $w = [2]$, squared loss $\\sum (w^T x_i - y_i)^2$, and learning rate $\\eta = 1$. What is the weight after one iteration of gradient descent?',
+        answer: -4, tolerance: 0.01,
+        explanation: '$\\nabla L(w) = 2\\sum (wx_i - y_i)x_i = 2[(-2-5)(-1) + 0 + (2-6)(1)] = 2(7 - 4) = 6$. $w^1 = 2 - 1(6) = -4$.'
+      },
+      {
+        id: 'W5-Q4', week: 5, type: 'numeric', commonData: 'w5_3_4',
+        text: 'Using the weight calculated in Q3 ($w = -4$), what is the prediction for $x_1 = -2$?',
+        answer: 8, tolerance: 0.01,
+        explanation: '$\\hat{y} = w^T x = (-4)(-2) = 8$.'
+      },
+      {
+        id: 'W5-Q5', week: 5, type: 'mcq',
+        text: 'In Stochastic Gradient Descent (SGD), $w^t$ denotes the weight after iteration $t$. After $T$ iterations, what is the final weight $w$ (using iterate averaging)?',
+        options: ['$w^T$', '$w^1 + w^2 + \\dots + w^T$', '$\\dfrac{1}{T}\\sum_{i=1}^T w^i$', 'Any of the $w^t$'],
+        answer: 2,
+        explanation: 'Averaging the iterates $\\frac{1}{T}\\sum_{t=1}^T w^t$ reduces variance from stochastic updates and provides stronger convergence guarantees.'
+      },
+      {
+        id: 'W5-Q6', week: 5, type: 'numeric', commonData: 'w5_6_7',
+        text: 'Which data point plays the most important role in predicting an unseen point? Enter the 1-based index.',
+        answer: 3, tolerance: 0,
+        explanation: 'The 3rd coefficient has the largest magnitude ($|4.2|$).'
+      },
+      {
+        id: 'W5-Q7', week: 5, type: 'numeric', commonData: 'w5_6_7',
+        text: 'What will be the prediction for the data point $[0, 0, 0, 0, 0]$?',
+        answer: 6.5, tolerance: 0.01,
+        explanation: '$k(x_i, \\mathbf{0}) = (1 + 0)^2 = 1$ for all $i$, so $\\hat{y} = \\sum \\alpha_i = 0.3 + 1.6 + 4.2 - 0.5 + 0.9 = 6.5$.'
+      },
+      {
+        id: 'W5-Q8', week: 5, type: 'mcq',
+        text: 'If $w^*$ is the OLS solution to linear regression, which expression is always correct?',
+        options: [
+          '$y^T X^T w^* = 0$',
+          '$(y - X^T w^*)^T (X^T w^*) = 0$',
+          '$(X^T w^*)^T (X^T w^*) = 0$',
+          '$y - X^T w^* = 0$'
+        ],
+        answer: 1,
+        explanation: 'The residual vector $y - X^T w^*$ is orthogonal to the column space of $X^T$, and hence orthogonal to the prediction $X^T w^*$.'
+      },
+      {
+        id: 'W5-Q9', week: 5, type: 'mcq',
+        text: 'Gradient descent with constant learning rate $\\eta = 1$ for a convex function starts oscillating around the minimum. What should be the ideal response?',
+        options: ['Increase the value of $\\eta$', 'Decrease the value of $\\eta$'],
+        answer: 1,
+        explanation: 'Oscillations indicate the step size is too large; decreasing $\\eta$ stabilizes convergence.'
+      },
+      {
+        id: 'W5-Q10', week: 5, type: 'mcq',
+        text: 'True or False: Error in the linear regression model is assumed to have constant variance (homoscedasticity).',
+        options: ['True', 'False'],
+        answer: 0,
+        explanation: 'Standard Gaussian linear regression assumes $\\epsilon_i \\sim \\mathcal{N}(0, \\sigma^2)$ with constant variance $\\sigma^2$.'
+      },
+
+      // -------------------- WEEK 6 (8 Qs) --------------------
+      {
+        id: 'W6-Q1', week: 6, type: 'mcq',
+        text: 'Four weight vectors produce equal MSE: $w_1=[2,2,3,1]$, $w_2=[1,1,3,1]$, $w_3=[3,2,4,1]$, $w_4=[1,2,1,1]$. Which is likely to be chosen by ridge regression?',
+        options: ['$w_1$', '$w_2$', '$w_3$', '$w_4$'],
+        answer: 3,
+        explanation: 'Ridge minimizes $\\text{MSE} + \\lambda\\|w\\|_2^2$. Squared norms: $\\|w_1\\|^2=18, \\|w_2\\|^2=12, \\|w_3\\|^2=30, \\|w_4\\|^2=7$. $w_4$ has the smallest norm.'
+      },
+      {
+        id: 'W6-Q2', week: 6, type: 'mcq',
+        text: 'In constrained ridge regression ($\\|w\\|_2^2 \\le \\theta$) with $\\theta = 13$, candidate weights and MSEs are: $w_1=[2,2,3,1]$ (MSE=3), $w_2=[1,1,3,1]$ (MSE=5), $w_3=[3,2,4,1]$ (MSE=8), $w_4=[1,2,1,1]$ (MSE=9). Which weight vector is selected?',
+        options: ['$w_1$', '$w_2$', '$w_3$', '$w_4$'],
+        answer: 1,
+        explanation: 'Only $w_2$ ($\\|w_2\\|^2=12 \\le 13$) and $w_4$ ($\\|w_4\\|^2=7 \\le 13$) satisfy the constraint. Between them, $w_2$ has the lower MSE ($5 < 9$).'
+      },
+      {
+        id: 'W6-Q3', week: 6, type: 'mcq', diagram: 'w6_q3',
+        text: 'Consider the piecewise function $y(x) = x^2$ ($x \\le 0$), $2x$ ($0 \\le x \\le 2$), $4x-4$ ($x \\ge 2$), with marked points $a_1, a_2, a_3, a_4$. How many sub-gradients are possible at $a_1, a_2, a_3, a_4$?',
+        options: [
+          '$a_1$: Many, $a_2$: One, $a_3$: Many, $a_4$: One',
+          '$a_1$: One, $a_2$: Many, $a_3$: Many, $a_4$: One',
+          '$a_1$: One, $a_2$: Many, $a_3$: One, $a_4$: Many',
+          '$a_1$: Many, $a_2$: One, $a_3$: One, $a_4$: Many'
+        ],
+        answer: 2,
+        explanation: 'The function is differentiable at $a_1$ and $a_3$ (unique sub-gradient) and has non-differentiable kinks at $a_2$ ($x=0$) and $a_4$ ($x=2$), giving infinitely many sub-gradients.'
+      },
+      {
+        id: 'W6-Q4', week: 6, type: 'mcq',
+        text: 'For a dataset with 1000 data points and 50 features, 10-fold cross-validation will perform validation of how many models?',
+        options: ['10', '50', '1000', '500'],
+        answer: 0,
+        explanation: '$k$-fold cross-validation trains and validates $k$ models (here $k=10$).'
+      },
+      {
+        id: 'W6-Q5', week: 6, type: 'mcq',
+        text: 'For 1000 data points and 50 features, if you keep 80% for training and 20% for validation during $k$-fold CV, how many models will be validated?',
+        options: ['80', '20', '5', '4'],
+        answer: 2,
+        explanation: '20% validation corresponds to $k = 100\\% / 20\\% = 5$-fold CV, validating 5 models.'
+      },
+      {
+        id: 'W6-Q6', week: 6, type: 'mcq',
+        text: 'For 1000 data points and 50 features, how many models will be trained during Leave-One-Out cross-validation?',
+        options: ['1000', '50', '5000', '20'],
+        answer: 0,
+        explanation: 'LOOCV uses $k = n = 1000$ folds.'
+      },
+      {
+        id: 'W6-Q7', week: 6, type: 'msq',
+        text: 'The mean squared error of $\\hat{w}_{ML}$ will be small if:',
+        options: [
+          'The eigenvalues of $XX^T$ are small.',
+          'The eigenvalues of $(XX^T)^{-1}$ are large.',
+          'The eigenvalues of $XX^T$ are large.',
+          'The eigenvalues of $(XX^T)^{-1}$ are small.'
+        ],
+        answer: [2, 3],
+        explanation: '$E[\\|\\hat{w}_{ML} - w\\|^2] = \\sigma^2 \\text{tr}((XX^T)^{-1}) = \\sigma^2 \\sum \\frac{1}{\\lambda_i}$, which is small when eigenvalues of $XX^T$ are large (equivalently, eigenvalues of $(XX^T)^{-1}$ are small).'
+      },
+      {
+        id: 'W6-Q8', week: 6, type: 'mcq',
+        text: 'The eigenvalues of a $3 \\times 3$ matrix $A$ are $2, 5, 1$. What are the eigenvalues of $A^{-1}$?',
+        options: ['$4, 25, 1$', '$2, 5, 1$', '$0.5, 0.2, 1$', '$0.6, 0.9, 0.1$'],
+        answer: 2,
+        explanation: 'Eigenvalues of $A^{-1}$ are reciprocals $1/\\lambda_i$: $1/2 = 0.5, 1/5 = 0.2, 1/1 = 1$.'
+      },
+
+      // -------------------- WEEK 7 (10 Qs) --------------------
+      {
+        id: 'W7-Q1', week: 7, type: 'mcq',
+        text: 'For a 1000-point classification problem using k-NN:<br>S1: If $k=10$, store any 10 points.<br>S2: If $k=10$, store the entire dataset.<br>S3: Stored points increase with $k$.<br>S4: Stored points are independent of $k$.',
+        options: ['S1 and S3 are true', 'S2 and S4 are true', 'S1 alone is true', 'S3 alone is true', 'S4 alone is true'],
+        answer: 1,
+        explanation: 'k-NN is a non-parametric lazy learner that always stores the entire training dataset regardless of $k$.'
+      },
+      {
+        id: 'W7-Q2', week: 7, type: 'mcq', diagram: 'w7_q2',
+        text: 'Blue points are at $(1,3),(2,3),(1,1)$, red points at $(3,3),(3,2),(3,1),(2,1)$, unknown black train point at $(1,2)$, test point at $(2,2)$. How should we color the black train point so the test point is classified as "red" without uncertainty by 4-NN (Euclidean distance)?',
+        options: ['blue', 'red', 'Insufficient information'],
+        answer: 1,
+        explanation: 'The 4 nearest neighbors to $(2,2)$ are at distance 1: $(2,3)$ [blue], $(2,1)$ [red], $(3,2)$ [red], and $(1,2)$ [unknown]. Coloring $(1,2)$ red gives a 3-to-1 red majority with no tie.'
+      },
+      {
+        id: 'W7-Q3', week: 7, type: 'numeric',
+        text: 'Training dataset: $x_1=[1,2,1,-1]^T (y_1=1)$, $x_2=[5,-3,-5,10]^T (y_2=0)$, $x_3=[3,1,2,4]^T (y_3=1)$, $x_4=[0,1,1,0]^T (y_4=0)$, $x_5=[10,7,-3,2]^T (y_5=0)$. Using k-NN with $k=3$, what is the predicted label for $x_{\\text{test}} = [1,1,1,1]^T$?',
+        answer: 1, tolerance: 0,
+        explanation: 'Squared distances: $d_4^2=2 (y=0)$, $d_1^2=5 (y=1)$, $d_3^2=14 (y=1)$, $d_5^2=134$, $d_2^2=149$. The 3 nearest neighbors have labels $\\{0, 1, 1\\}$, so majority vote is $1$.'
+      },
+      {
+        id: 'W7-Q4', week: 7, type: 'msq', commonData: 'w7_4_6',
+        text: 'If the algorithm is terminated at this level, what are the labels associated with $L1$ and $L2$?',
+        options: ['L1: 0', 'L1: 1', 'L2: 0', 'L2: 1'],
+        answer: [0, 3],
+        explanation: 'Majority class in $L1$ is 0 (50 vs 30); majority class in $L2$ is 1 (70 vs 50).'
+      },
+      {
+        id: 'W7-Q5', week: 7, type: 'numeric', commonData: 'w7_4_6',
+        text: 'What is the impurity in $L1$ using entropy? Report correct to three decimal places.',
+        answer: 0.954, tolerance: 0.002,
+        explanation: '$H(L1) = -\\frac{5}{8}\\log_2\\frac{5}{8} - \\frac{3}{8}\\log_2\\frac{3}{8} \\approx 0.954$.'
+      },
+      {
+        id: 'W7-Q6', week: 7, type: 'numeric', commonData: 'w7_4_6',
+        text: 'What is the information gain for this split? Report correct to three decimal places.',
+        answer: 0.030, tolerance: 0.002,
+        explanation: '$H(Q1)=1$, $H(L2) \\approx 0.980$. $\\text{IG} = 1 - (\\frac{80}{200}(0.9544) + \\frac{120}{200}(0.9799)) \\approx 0.030$.'
+      },
+      {
+        id: 'W7-Q7', week: 7, type: 'msq', diagram: 'w7_q7',
+        text: 'Consider the decision tree shown. What are the minimum and maximum number of questions a test point passes through before being assigned a label?',
+        options: ['$\\min = 1$', '$\\min = 2$', '$\\min = 3$', '$\\max = 3$', '$\\max = 4$'],
+        answer: [1, 4],
+        explanation: 'Shortest root-to-leaf path passes 2 questions (e.g., Q-1 $\\to$ Q-2 $\\to$ +1); longest path passes 4 questions (Q-1 $\\to$ Q-3 $\\to$ Q-5 $\\to$ Q-6 $\\to$ leaf).'
+      },
+      {
+        id: 'W7-Q8', week: 7, type: 'msq',
+        text: 'Let $p$ be the proportion of points with label 1 in a decision tree node. Which statements are true?',
+        options: [
+          'As $p$ increases from 0 to 1, impurity increases.',
+          'As $p$ increases from 0 to 1, impurity decreases.',
+          'Impurity does not depend on $p$.',
+          '$p = 0.5$ corresponds to the case of maximum impurity.'
+        ],
+        answer: [3],
+        explanation: 'Impurity (entropy or Gini) is 0 at $p=0$ and $p=1$, and reaches its maximum at $p=0.5$.'
+      },
+      {
+        id: 'W7-Q9', week: 7, type: 'mcq', diagram: 'w7_q9',
+        text: 'Binary classification in $\\mathbb{R}^2$ where red $= +1$ and green $= -1$. Decision boundary is the solid line through the origin ($x_1 - 2x_2 = 0$), misclassifying 4 points. Which could be the weight vector $w$?',
+        options: [
+          '$\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}$',
+          '$\\begin{bmatrix} -1 \\\\ 2 \\end{bmatrix}$',
+          '$\\begin{bmatrix} -1 \\\\ -2 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix}$'
+        ],
+        answer: 1,
+        explanation: 'The weight vector is perpendicular to the boundary ($x_1 - 2x_2 = 0$) and points toward the $+1$ (red, Quadrant II) half-space, which is $[-1, 2]^T$.'
+      },
+      {
+        id: 'W7-Q10', week: 7, type: 'msq', diagram: 'w7_q10',
+        text: 'Which of the following are valid decision regions for a decision tree classifier in $\\mathbb{R}^2$ where every internal node asks $f_k \\le \\theta$ ($x_1, x_2 > 0$)?',
+        options: ['Option-1', 'Option-2', 'Option-3', 'Option-4'],
+        answer: [0, 1, 3],
+        explanation: 'Axis-aligned splits $f_k \\le \\theta$ only produce horizontal and vertical boundaries (Options 1, 2, 4), never slanted lines (Option 3).'
+      },
+
+      // -------------------- WEEK 8 (10 Qs) --------------------
+      {
+        id: 'W8-Q1', week: 8, type: 'mcq',
+        text: 'Model 1 allows feature dependencies (no conditional independence). Model 2 (Naive Bayes) assumes features are conditionally independent given the label. Which model has more parameters to estimate?',
+        options: ['Model 1', 'Model 2'],
+        answer: 0,
+        explanation: 'Without conditional independence, estimating full joint probabilities requires exponentially more parameters than Naive Bayes.'
+      },
+      {
+        id: 'W8-Q2', week: 8, type: 'mcq',
+        text: 'In Naive Bayes for binary classification with binary features, $\\hat{p}_j^y$ estimates $P(f_j=1|y)$. Which statement is always correct?',
+        options: [
+          'If $\\hat{p}_j^0=0.2$, then $\\hat{p}_j^1=0.8$.',
+          '$\\sum_{j=1}^d \\hat{p}_j^y = 1$ for any $y$.',
+          'If $\\hat{p}_j^0=0$, then $\\hat{p}_j^1=0$.',
+          'If $\\hat{p}_j^1=0$, no label-1 example in the training dataset takes $j^{\\text{th}}$ feature value as 1.',
+          'None of the above.'
+        ],
+        answer: 3,
+        explanation: 'The MLE $\\hat{p}_j^1$ is the fraction of class-1 examples with $f_j=1$, which is 0 iff no class-1 example has $f_j=1$.'
+      },
+      {
+        id: 'W8-Q3', week: 8, type: 'mcq',
+        text: 'A Naive Bayes model is trained on $d$ binary features $f_1, \\dots, f_d$ with labels $0, 1$. Which condition is sufficient to predict label 1?',
+        options: [
+          '$P(y=1) > P(y=0)$',
+          '$\\prod_{i=1}^d P(f_i|y=1) > \\prod_{i=1}^d P(f_i|y=0)$',
+          '$\\left(\\prod_{j=1}^d (\\hat{p}_j^1)^{f_j}(1-\\hat{p}_j^1)^{1-f_j}\\right)P(y=1) > \\left(\\prod_{j=1}^d (\\hat{p}_j^0)^{f_j}(1-\\hat{p}_j^0)^{1-f_j}\\right)P(y=0)$',
+          'None of the above'
+        ],
+        answer: 2,
+        explanation: 'Bayes\' rule compares the unnormalized posteriors $P(x|y=1)P(y=1) > P(x|y=0)P(y=0)$.'
+      },
+      {
+        id: 'W8-Q4', week: 8, type: 'numeric',
+        text: 'Single-feature Gaussian Naive Bayes: $x|(y=0) \\sim \\mathcal{N}(0, 2)$ and $x|(y=1) \\sim \\mathcal{N}(2, \\sigma^2)$. If the learned decision boundary is linear, what is the value of $\\sigma^2$?',
+        answer: 2, tolerance: 0.01,
+        explanation: 'The quadratic $x^2$ terms in the log-posterior ratio cancel if and only if both classes share the same variance: $\\sigma^2 = 2$.'
+      },
+      {
+        id: 'W8-Q5', week: 8, type: 'mcq',
+        text: 'Binary classification with two binary features $f_1, f_2$. Feature $f_2=0$ for all label-0 examples, while label-1 examples take both 0 and 1 for $f_2$. What is the Naive Bayes prediction for $[1, 1]$?',
+        options: ['Label 0', 'Label 1', 'Insufficient information to predict.'],
+        answer: 1,
+        explanation: 'Since $\\hat{P}(f_2=1|y=0) = 0$, the class-0 posterior is 0 while class-1 is positive, predicting Label 1.'
+      },
+      {
+        id: 'W8-Q6', week: 8, type: 'numeric', commonData: 'w8_6_7',
+        text: 'What is $\\hat{p}$, the estimate for $P(y=1)$?',
+        answer: 0.5, tolerance: 0.01,
+        explanation: '2 out of 4 examples have $y=1$, so $\\hat{p} = 0.5$.'
+      },
+      {
+        id: 'W8-Q7', week: 8, type: 'mcq', commonData: 'w8_6_7',
+        text: 'What is the value of $\\hat{\\mu}_0$?',
+        options: ['$(1.8, 2.2)$', '$(0.6, 1.2)$', '$(2.0, 2.0)$', '$(0.8, 1.2)$'],
+        answer: 0,
+        explanation: 'Mean of class-0 points $(1.3, 2.0)$ and $(2.3, 2.4)$ is $((1.3+2.3)/2, (2.0+2.4)/2) = (1.8, 2.2)$.'
+      },
+      {
+        id: 'W8-Q8', week: 8, type: 'numeric',
+        text: 'Binary classification with $f_1$ categorical (3 possible values) and $f_2$ Gaussian with the same variance for both classes. How many parameters must be estimated in Naive Bayes?',
+        answer: 8, tolerance: 0,
+        explanation: '$1$ prior $P(y=1)$ + $2 \\times (3-1) = 4$ categorical probabilities for $f_1$ + $2$ class means + $1$ shared variance $= 8$ parameters.'
+      },
+      {
+        id: 'W8-Q9', week: 8, type: 'numeric', commonData: 'w8_9_10',
+        text: 'What is the estimated value of $P(f_2=0|y=1)$? Correct to two decimal places.',
+        answer: 0.98, tolerance: 0.01,
+        explanation: '$P(f_2=0|y=1) = 1 - \\hat{p}_2^1 = 1 - 0.02 = 0.98$.'
+      },
+      {
+        id: 'W8-Q10', week: 8, type: 'numeric', commonData: 'w8_9_10',
+        text: 'What will be the predicted label (0 or 1) for the data point $[0, 1]$?',
+        answer: 0, tolerance: 0,
+        explanation: '$P(y=0)P(x|y=0) = 0.7(1-0.2)(0.3) = 0.168 > P(y=1)P(x|y=1) = 0.3(1-0.1)(0.02) = 0.0054$, so predicted label is $0$.'
+      },
+
+      // -------------------- WEEK 9 (9 Qs) --------------------
+      {
+        id: 'W9-Q1', week: 9, type: 'mcq',
+        text: 'Perceptron is applied to a dataset with $R = 4$ and margin $\\gamma = 1$. After 10 mistakes, which can be a valid squared length $\\|w^{11}\\|^2$ in the 11th update?',
+        options: ['$90$', '$150$', '$190$'],
+        answer: 1,
+        explanation: 'By the Perceptron mistake bound, $\\gamma^2 t^2 \\le \\|w^t\\|^2 \\le t R^2$. For $t=11$: $121 \\le \\|w^{11}\\|^2 \\le 176$, so $150$ is valid.'
+      },
+      {
+        id: 'W9-Q2', week: 9, type: 'mcq',
+        text: 'Dataset: $(-1,-1,-1), (0,1,+1), (1,0,+1), (1,1,+1)$ with $w^0=[0,0]$. How many times is the weight vector updated during Perceptron training?',
+        options: ['0', '1', '2', '3'],
+        answer: 1,
+        explanation: 'On pass 1, $x_1=(-1,-1)$ predicts $+1$ (mistake), updating $w_1 = [0,0] + (-1)[-1,-1] = [1,1]$. All 4 points are then classified correctly.'
+      },
+      {
+        id: 'W9-Q3', week: 9, type: 'mcq',
+        text: 'Dataset: $([2,2]^T,+1), ([2,-2]^T,+1), ([-2,1]^T,-1)$ with $w^0=[0,0]$. What is the Perceptron outcome?',
+        options: [
+          'Converge with $w=[-2,1]^T$',
+          'Converge with $w=[2,1]^T$',
+          'Converge with $w=[2,-1]^T$',
+          'Never converge'
+        ],
+        answer: 2,
+        explanation: '$x_3$ is misclassified on pass 1, giving $w_1 = [0,0] + (-1)[-2,1]^T = [2,-1]^T$, which correctly classifies all 3 points.'
+      },
+      {
+        id: 'W9-Q4', week: 9, type: 'mcq', diagram: 'w9_q4',
+        text: 'Ten 2D data points with the blue weight vector pointing along the $+x_1$ axis. Point $x_1$ is in the left half-plane and $x_2$ is in the right half-plane. Which classes are predicted for $x_1$ and $x_2$?',
+        options: ['$x_1:+1, x_2:-1$', '$x_1:-1, x_2:+1$', '$x_1:+1, x_2:+1$', '$x_1:-1, x_2:-1$'],
+        answer: 1,
+        explanation: '$w^T x \\ge 0$ on the right half-plane ($x_2: +1$) and $w^T x < 0$ on the left half-plane ($x_1: -1$).'
+      },
+      {
+        id: 'W9-Q5', week: 9, type: 'mcq',
+        text: 'In the previous question, if the weight vector is multiplied by $-1$, which classes are predicted for $x_1$ and $x_2$?',
+        options: ['$x_1:+1, x_2:-1$', '$x_1:-1, x_2:+1$', '$x_1:+1, x_2:+1$', '$x_1:-1, x_2:-1$'],
+        answer: 0,
+        explanation: 'Flipping $w$ reverses all signs, so $x_1$ becomes $+1$ and $x_2$ becomes $-1$.'
+      },
+      {
+        id: 'W9-Q6', week: 9, type: 'mcq',
+        text: 'Given $R = 4$ and $\\gamma = 2$, what is the maximum number of mistakes the Perceptron algorithm can make?',
+        options: ['2', '4', '8', '16'],
+        answer: 1,
+        explanation: 'Maximum mistakes $= R^2 / \\gamma^2 = 16 / 4 = 4$.'
+      },
+      {
+        id: 'W9-Q7', week: 9, type: 'mcq',
+        text: 'If the scores $w^T x$ are $-4, 3, 1, 2, -6$, what probabilities are returned by Logistic Regression?',
+        options: [
+          '0.25, 0.1875, 0.0625, 0.125, 0.375',
+          '-1, 1, 1, 1, -1',
+          '0.017, 0.95, 0.73, 0.88, 0.002',
+          '0, 1, 1, 1, 0'
+        ],
+        answer: 2,
+        explanation: 'Applying sigmoid $g(z) = \\frac{1}{1+e^{-z}}$ gives $0.018, 0.953, 0.731, 0.881, 0.002$.'
+      },
+      {
+        id: 'W9-Q8', week: 9, type: 'mcq', diagram: 'w9_q8',
+        text: 'Which line (blue sigmoid curve or brown straight line) represents the decision boundary of Logistic Regression?',
+        options: ['Blue line', 'Brown line', 'Both', 'None of these'],
+        answer: 1,
+        explanation: 'The decision boundary $w^T x = 0$ in Logistic Regression is always linear (brown line); the sigmoid maps linear scores to probabilities.'
+      },
+      {
+        id: 'W9-Q9', week: 9, type: 'mcq',
+        text: 'Dataset $x_1=[-1,-1]^T(-1), x_2=[-1,0]^T(-1), x_3=[0,1]^T(+1), x_4=[0,-1]^T(-1)$, cycling in order $\\{x_4, x_3, x_2, x_1\\}$ from $w^0=[0,0]$. How many mistakes and what final separator $w$?',
+        options: ['3, [1, 0]', '2, [1, 1]', '3, [-1, 1]', '4, [-1, 0]'],
+        answer: 1,
+        explanation: 'Mistake on $x_4 \\to w=[0,1]$; $x_3$ ok; mistake on $x_2 \\to w=[1,1]$; $x_1$ ok. Next pass has 0 mistakes. Total: 2 mistakes, $w=[1,1]$.'
+      },
+
+      // -------------------- WEEK 10 (8 Qs) --------------------
+      {
+        id: 'W10-Q1', week: 10, type: 'mcq',
+        text: 'Three linear classifiers through the origin satisfy $(w_j^T x_i)y_i \\ge 1$ for all $i$. If $w_1$ is the hard-margin SVM weight vector (all norms distinct), which is always true?',
+        options: [
+          '$\\|w_1\\| > \\|w_2\\| > \\|w_3\\|$',
+          '$\\|w_1\\| < \\|w_2\\| < \\|w_3\\|$',
+          '$\\|w_1\\| < \\|w_2\\|$ and $\\|w_1\\| < \\|w_3\\|$',
+          '$\\|w_1\\| > \\|w_2\\|$ and $\\|w_1\\| > \\|w_3\\|$'
+        ],
+        answer: 2,
+        explanation: 'Hard-margin SVM minimizes $\\|w\\|^2$ among all feasible separators, so $\\|w_1\\|$ is strictly smaller than any other feasible classifier\'s norm.'
+      },
+      {
+        id: 'W10-Q2', week: 10, type: 'msq', commonData: 'w10_2_4',
+        text: 'Select all primal constraints from the options below:',
+        options: ['$w_1 \\ge 1$', '$w_1 \\le 1$', '$5w_1 + 4w_2 \\ge 1$', '$5w_1 + 4w_2 \\le 1$'],
+        answer: [0, 2],
+        explanation: 'Applying $y_i(w^T x_i) \\ge 1$ to all 4 points yields $w_1 \\ge 1$ (from points 1 & 2) and $5w_1 + 4w_2 \\ge 1$ (from points 3 & 4).'
+      },
+      {
+        id: 'W10-Q3', week: 10, type: 'mcq', commonData: 'w10_2_4',
+        text: 'Which of the following is the dual objective function ($\\alpha = [\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]^T$, $\\mathbf{1}=[1,1,1,1]^T$)?',
+        options: [
+          '$\\alpha^T \\mathbf{1} - \\frac{1}{2}\\alpha^T \\alpha$',
+          '$\\alpha^T \\mathbf{1} - \\frac{1}{2}\\alpha^T \\begin{bmatrix} 1 & 1 & 5 & 5 \\\\ 1 & 1 & 5 & 5 \\\\ 5 & 5 & 41 & 41 \\\\ 5 & 5 & 41 & 41 \\end{bmatrix} \\alpha$',
+          '$\\alpha^T \\mathbf{1} - \\frac{1}{2}\\alpha^T \\begin{bmatrix} 5 & 5 & 1 & 1 \\\\ 5 & 5 & 1 & 1 \\\\ 1 & 1 & 10 & 41 \\\\ 1 & 1 & 41 & 10 \\end{bmatrix} \\alpha$',
+          '$\\alpha^T \\mathbf{1} - \\frac{1}{2}\\alpha^T \\begin{bmatrix} 1 & 1 & 30 & 30 \\\\ 1 & 1 & 30 & 30 \\\\ 5 & 5 & 10 & 10 \\\\ 5 & 5 & 10 & 10 \\end{bmatrix} \\alpha$'
+        ],
+        answer: 1,
+        explanation: 'Computing $Q_{ij} = y_i y_j (x_i^T x_j)$ gives the matrix in option B.'
+      },
+      {
+        id: 'W10-Q4', week: 10, type: 'mcq', commonData: 'w10_2_4',
+        text: 'What is the optimal weight vector $w^*$?',
+        options: [
+          '$\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$',
+          '$\\begin{bmatrix} -1 \\\\ 0 \\end{bmatrix}$',
+          '$\\begin{bmatrix} 0 \\\\ -1 \\end{bmatrix}$'
+        ],
+        answer: 0,
+        explanation: 'Geometrically, the $x_2$-axis ($x_1 = 0$) maximizes margin with support vectors at $(1,0)$ and $(-1,0)$, giving $w^* = [1, 0]^T$.'
+      },
+      {
+        id: 'W10-Q5', week: 10, type: 'mcq',
+        text: 'A kernel-SVM is trained on 100 points with polynomial kernel of degree 2. If $\\alpha^*$ is the optimal dual solution, what is the predicted label for $x_{\\text{test}}$?',
+        options: [
+          '$\\sum_{i=1}^{100} \\alpha_i^* (x_{\\text{test}}^T x_i) y_i$',
+          '$\\text{sign}\\left(\\sum_{i=1}^{100} \\alpha_i^* (x_{\\text{test}}^T x_i) y_i\\right)$',
+          '$\\sum_{i=1}^{100} \\alpha_i^* (1 + x_{\\text{test}}^T x_i)^2 y_i$',
+          '$\\text{sign}\\left(\\sum_{i=1}^{100} \\alpha_i^* (1 + x_{\\text{test}}^T x_i)^2 y_i\\right)$'
+        ],
+        answer: 3,
+        explanation: 'Prediction is $\\text{sign}(w^{*T}\\phi(x_{\\text{test}})) = \\text{sign}\\left(\\sum \\alpha_i^* k(x_i, x_{\\text{test}}) y_i\\right)$.'
+      },
+      {
+        id: 'W10-Q6', week: 10, type: 'mcq', commonData: 'w10_6_7',
+        text: 'What is the shape of the decision boundary in $\\mathbb{R}^2$?',
+        options: [
+          'Parabola $x_2 = 25x_1^2$',
+          'Parabola $x_2 = -25x_1^2$',
+          'Straight line',
+          'Circle'
+        ],
+        answer: 3,
+        explanation: '$w^{*T}\\phi(x) = 0 \\implies -25 + x_1^2 + x_2^2 = 0 \\implies x_1^2 + x_2^2 = 25$, a circle of radius 5.'
+      },
+      {
+        id: 'W10-Q7', week: 10, type: 'msq', commonData: 'w10_6_7',
+        text: 'Which of the following training points are certainly NOT support vectors?',
+        options: [
+          '$[-1, 5]^T$',
+          '$[3, 5]^T$',
+          '$[-4, -5]^T$',
+          '$[2\\sqrt{5}, -2]^T$',
+          '$[\\sqrt{30}, \\sqrt{6}]^T$'
+        ],
+        answer: [1, 2, 4],
+        explanation: 'Support vectors must lie on $w^{*T}\\phi(x) = \\pm 1 \\implies x_1^2 + x_2^2 \\in \\{24, 26\\}$. $[-1,5]^T$ gives $26$ and $[2\\sqrt{5},-2]^T$ gives $24$; the other three give $34, 41, 36$ and cannot be support vectors.'
+      },
+      {
+        id: 'W10-Q8', week: 10, type: 'mcq', diagram: 'w10_q8',
+        text: 'Match the 4 classification datasets with the most appropriate SVM formulation.',
+        options: [
+          'Dataset-1: kernel, hard-margin; Dataset-2: hard-margin; Dataset-3: soft-margin; Dataset-4: hard-margin',
+          'Dataset-1: kernel, hard-margin; Dataset-2: hard-margin; Dataset-3: soft-margin; Dataset-4: kernel, soft-margin',
+          'Dataset-1: soft-margin; Dataset-2: hard-margin; Dataset-3: kernel; Dataset-4: soft-margin'
+        ],
+        answer: 1,
+        explanation: 'Non-linear boundaries require a kernel (Datasets 1 & 4), and overlapping outliers require soft-margin slack variables (Datasets 3 & 4).'
+      }
+    ];
+
+    // =========================================================================
+    // 5. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'mlt_quiz_state_v1';
+    let state = {
+      scope: 1,               // 1..10 or 'all'
+      mode: 'practice',       // 'practice' | 'exam'
+      view: 'quiz',           // 'quiz' | 'scorecard'
+      reviewMissed: false,    // filter only missed questions
+      currentIndex: 0,
+      answers: {},            // qId -> number (mcq) | number[] (msq) | string (numeric)
+      checked: {},            // qId -> boolean (graded in practice or submitted exam)
+      examSubmitted: {}       // scopeKey -> boolean
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    // =========================================================================
+    // 6. GRADING HELPERS
+    // =========================================================================
+    function isAnswered(q) {
+      const val = state.answers[q.id];
+      if (q.type === 'mcq') return typeof val === 'number';
+      if (q.type === 'msq') return Array.isArray(val) && val.length > 0;
+      if (q.type === 'numeric') return val !== undefined && val !== null && String(val).trim() !== '';
+      return false;
+    }
+
+    function isCorrect(q) {
+      if (!isAnswered(q)) return false;
+      const val = state.answers[q.id];
+      if (q.type === 'mcq') return val === q.answer;
+      if (q.type === 'msq') {
+        if (!Array.isArray(val) || val.length !== q.answer.length) return false;
+        const a = [...val].sort((x, y) => x - y);
+        const b = [...q.answer].sort((x, y) => x - y);
+        return a.every((v, i) => v === b[i]);
+      }
+      if (q.type === 'numeric') {
+        const num = parseFloat(val);
+        if (isNaN(num)) return false;
+        return Math.abs(num - q.answer) <= (q.tolerance || 0);
+      }
+      return false;
+    }
+
+    function isGraded(q) {
+      if (state.mode === 'practice') return !!state.checked[q.id];
+      return !!state.examSubmitted[String(state.scope)] || !!state.checked[q.id];
+    }
+
+    function getFilteredQuestions() {
+      let list = state.scope === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.week === state.scope);
+      if (state.reviewMissed) {
+        list = list.filter(q => isGraded(q) && !isCorrect(q));
+      }
+      return list;
+    }
+
+    // =========================================================================
+    // 7. KATEX RENDERING HELPER
+    // =========================================================================
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) { /* ignore KaTeX errors */ }
+      }
+    }
+
+    // =========================================================================
+    // 8. UI RENDERERS
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById('weekNavList');
+      let html = '';
+
+      // All Weeks button
+      const allAnswered = QUESTIONS.filter(q => isAnswered(q)).length;
+      const allActive = state.scope === 'all' && state.view === 'quiz';
+      html += `
+        <button data-scope="all" class="week-nav-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 transition ${allActive ? 'bg-indigo-600 text-white shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'}">
+          <div class="min-w-0">
+            <div class="text-xs font-bold">All Weeks</div>
+            <div class="text-[11px] truncate ${allActive ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}">Complete 97 Questions</div>
+          </div>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${allActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${allAnswered}/97</span>
+        </button>
+        <div class="h-px bg-slate-200 dark:bg-slate-800 my-2"></div>
+      `;
+
+      WEEKS.forEach(w => {
+        const qs = QUESTIONS.filter(q => q.week === w.id);
+        const ans = qs.filter(q => isAnswered(q)).length;
+        const active = state.scope === w.id && state.view === 'quiz';
+        html += `
+          <button data-scope="${w.id}" class="week-nav-btn w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 transition ${active ? 'bg-indigo-600 text-white shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'}">
+            <div class="min-w-0">
+              <div class="text-xs font-bold">${w.title}</div>
+              <div class="text-[11px] truncate ${active ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}">${w.topic}</div>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${active ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${ans}/${qs.length}</span>
+          </button>
+        `;
+      });
+
+      nav.innerHTML = html;
+      nav.querySelectorAll('.week-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sc = btn.dataset.scope === 'all' ? 'all' : Number(btn.dataset.scope);
+          state.scope = sc;
+          state.view = 'quiz';
+          state.reviewMissed = false;
+          state.currentIndex = 0;
+          closeMobileSidebar();
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderModeButtons() {
+      const pBtn = document.getElementById('modePracticeBtn');
+      const eBtn = document.getElementById('modeExamBtn');
+      const activeCls = 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs';
+      const inactiveCls = 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
+      pBtn.className = `px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-lg transition-all ${state.mode === 'practice' ? activeCls : inactiveCls}`;
+      eBtn.className = `px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-lg transition-all ${state.mode === 'exam' ? activeCls : inactiveCls}`;
+    }
+
+    function renderQuiz() {
+      document.getElementById('quizView').classList.remove('hidden');
+      document.getElementById('scorecardView').classList.add('hidden');
+
+      const list = getFilteredQuestions();
+      const scopeMeta = state.scope === 'all'
+        ? { title: 'All Weeks', topic: 'Complete MLT Question Bank (Weeks 1–10)' }
+        : WEEKS.find(w => w.id === state.scope);
+
+      document.getElementById('currentScopeBadge').textContent = scopeMeta.title;
+      document.getElementById('currentScopeTitle').textContent = scopeMeta.topic;
+      document.getElementById('reviewFilterBadge').classList.toggle('hidden', !state.reviewMissed);
+      document.getElementById('exitReviewBtn').classList.toggle('hidden', !state.reviewMissed);
+
+      const answeredCount = list.filter(q => isAnswered(q)).length;
+      document.getElementById('progressText').textContent = `${answeredCount} / ${list.length} Answered`;
+      document.getElementById('examStatusText').textContent = state.mode === 'practice'
+        ? 'Practice Mode (Instant Check)'
+        : (state.examSubmitted[String(state.scope)] ? 'Exam Submitted (Reviewing)' : 'Exam Mode (Submit at End)');
+      document.getElementById('progressBar').style.width = list.length ? `${Math.round((answeredCount / list.length) * 100)}%` : '0%';
+
+      // Handle empty missed review
+      if (list.length === 0) {
+        document.getElementById('questionPills').innerHTML = '';
+        document.getElementById('commonDataCard').classList.add('hidden');
+        document.getElementById('qNumberBadge').textContent = 'No Questions';
+        document.getElementById('qIdTag').textContent = '';
+        document.getElementById('qTypeBadge').textContent = '';
+        document.getElementById('qText').innerHTML = '<p class="text-slate-500">No missed questions in this section! Great job.</p>';
+        document.getElementById('qDiagram').classList.add('hidden');
+        document.getElementById('qInputArea').innerHTML = '';
+        document.getElementById('feedbackBox').classList.add('hidden');
+        return;
+      }
+
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+
+      // Render Pills
+      const pillsEl = document.getElementById('questionPills');
+      pillsEl.innerHTML = list.map((item, idx) => {
+        const isCurr = idx === state.currentIndex;
+        const graded = isGraded(item);
+        const ans = isAnswered(item);
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        if (graded) {
+          cls = isCorrect(item)
+            ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+            : 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-700';
+        } else if (ans) {
+          cls = 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700';
+        }
+        const ring = isCurr ? 'ring-2 ring-indigo-600 dark:ring-indigo-400 ring-offset-1 dark:ring-offset-slate-900 font-bold' : '';
+        return `<button data-idx="${idx}" class="q-pill w-8 h-8 rounded-lg text-xs border transition ${cls} ${ring}">${idx + 1}</button>`;
+      }).join('');
+
+      pillsEl.querySelectorAll('.q-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.dataset.idx);
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      // Common Data
+      const cdCard = document.getElementById('commonDataCard');
+      if (q.commonData && COMMON_DATA[q.commonData]) {
+        cdCard.classList.remove('hidden');
+        document.getElementById('commonDataTitle').textContent = COMMON_DATA[q.commonData].title;
+        document.getElementById('commonDataContent').innerHTML = COMMON_DATA[q.commonData].html;
+        renderMath(cdCard);
+      } else {
+        cdCard.classList.add('hidden');
+      }
+
+      // Question Meta
+      document.getElementById('qNumberBadge').textContent = `Question ${state.currentIndex + 1} of ${list.length}`;
+      document.getElementById('qIdTag').textContent = q.id;
+      const typeBadge = document.getElementById('qTypeBadge');
+      if (q.type === 'mcq') {
+        typeBadge.textContent = 'MCQ — Single Select';
+        typeBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300';
+      } else if (q.type === 'msq') {
+        typeBadge.textContent = 'MSQ — Select all that apply';
+        typeBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300';
+      } else {
+        typeBadge.textContent = 'Numeric (NAT)';
+        typeBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300';
+      }
+
+      // Question Text & Diagram
+      const qTextEl = document.getElementById('qText');
+      qTextEl.innerHTML = q.text;
+      const qDiagEl = document.getElementById('qDiagram');
+      if (q.diagram && DIAGRAMS[q.diagram]) {
+        qDiagEl.classList.remove('hidden');
+        qDiagEl.innerHTML = DIAGRAMS[q.diagram];
+      } else {
+        qDiagEl.classList.add('hidden');
+        qDiagEl.innerHTML = '';
+      }
+
+      // Input Area
+      const inputArea = document.getElementById('qInputArea');
+      const graded = isGraded(q);
+      const userVal = state.answers[q.id];
+
+      if (q.type === 'mcq' || q.type === 'msq') {
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+        inputArea.innerHTML = q.options.map((opt, idx) => {
+          const selected = q.type === 'mcq' ? userVal === idx : (Array.isArray(userVal) && userVal.includes(idx));
+          const isOptCorrect = q.type === 'mcq' ? q.answer === idx : q.answer.includes(idx);
+
+          let cardCls = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 hover:border-indigo-300 dark:hover:border-indigo-600';
+          let badgeCls = 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+
+          if (graded) {
+            if (isOptCorrect) {
+              cardCls = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/30';
+              badgeCls = 'bg-emerald-600 text-white';
+            } else if (selected && !isOptCorrect) {
+              cardCls = 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/30';
+              badgeCls = 'bg-rose-600 text-white';
+            }
+          } else if (selected) {
+            cardCls = 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 ring-1 ring-indigo-500';
+            badgeCls = 'bg-indigo-600 text-white';
+          }
+
+          return `
+            <button data-opt="${idx}" class="opt-btn w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${cardCls}">
+              <span class="w-6 h-6 rounded-${q.type === 'mcq' ? 'full' : 'md'} text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">
+                ${q.type === 'msq' && selected ? '✓' : letters[idx]}
+              </span>
+              <span class="text-sm leading-relaxed flex-1">${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        inputArea.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.mode === 'exam' && state.examSubmitted[String(state.scope)]) return;
+            const idx = Number(btn.dataset.opt);
+            if (q.type === 'mcq') {
+              state.answers[q.id] = idx;
+            } else {
+              const curr = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
+              const pos = curr.indexOf(idx);
+              if (pos >= 0) curr.splice(pos, 1);
+              else curr.push(idx);
+              state.answers[q.id] = curr;
+            }
+            if (state.mode === 'practice') state.checked[q.id] = false;
+            saveState();
+            renderSidebar();
+            renderQuiz();
+          });
+        });
+      } else {
+        // Numeric (NAT)
+        const disabledAttr = (state.mode === 'exam' && state.examSubmitted[String(state.scope)]) ? 'disabled' : '';
+        inputArea.innerHTML = `
+          <div class="max-w-sm space-y-2">
+            <label for="natInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Your Numeric Answer</label>
+            <input id="natInput" type="number" step="any" ${disabledAttr}
+              value="${userVal !== undefined ? userVal : ''}"
+              placeholder="Enter numeric value..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-base font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              ${q.tolerance === 0 ? 'Exact integer expected.' : `Tolerance: &plusmn;${q.tolerance}`}
+            </p>
+          </div>
+        `;
+        const natInput = document.getElementById('natInput');
+        natInput.addEventListener('input', (e) => {
+          state.answers[q.id] = e.target.value;
+          if (state.mode === 'practice') state.checked[q.id] = false;
+          saveState();
+          renderSidebar();
+        });
+        natInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && state.mode === 'practice') {
+            document.getElementById('checkBtn').click();
+          }
+        });
+      }
+
+      // Feedback Box
+      const fb = document.getElementById('feedbackBox');
+      if (graded) {
+        const correct = isCorrect(q);
+        fb.classList.remove('hidden');
+        fb.className = `rounded-xl p-4 border text-sm leading-relaxed space-y-1.5 ${
+          correct
+            ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100'
+            : 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100'
+        }`;
+        const ansDisplay = q.type === 'numeric'
+          ? `<strong>Correct Answer:</strong> <span class="font-mono">${q.answer}</span>`
+          : '';
+        fb.innerHTML = `
+          <div class="font-bold flex items-center gap-2">
+            <span>${correct ? '✓ Correct!' : '✕ Incorrect'}</span>
+          </div>
+          ${ansDisplay ? `<div class="text-xs">${ansDisplay}</div>` : ''}
+          <div><strong>Explanation:</strong> ${q.explanation}</div>
+        `;
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      // Navigation & Action Buttons
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      document.getElementById('nextBtn').disabled = state.currentIndex === list.length - 1;
+      document.getElementById('checkBtn').classList.toggle('hidden', state.mode !== 'practice');
+      document.getElementById('submitExamBtn').classList.toggle('hidden', state.mode !== 'exam' || !!state.examSubmitted[String(state.scope)]);
+
+      renderMath(document.getElementById('questionCard'));
+    }
+
+    function renderScorecard() {
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('scorecardView').classList.remove('hidden');
+
+      let totalGraded = 0, totalCorrect = 0;
+      const rows = WEEKS.map(w => {
+        const qs = QUESTIONS.filter(q => q.week === w.id);
+        const graded = qs.filter(q => isGraded(q));
+        const corr = graded.filter(q => isCorrect(q));
+        totalGraded += graded.length;
+        totalCorrect += corr.length;
+        const acc = graded.length ? Math.round((corr.length / graded.length) * 100) : 0;
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold">${w.title}</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${w.topic}</td>
+            <td class="px-4 py-3 text-center">${graded.length} / ${qs.length}</td>
+            <td class="px-4 py-3 text-center font-semibold text-emerald-600 dark:text-emerald-400">${corr.length}</td>
+            <td class="px-4 py-3 text-right font-mono">${graded.length ? acc + '%' : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const totalMissed = totalGraded - totalCorrect;
+      document.getElementById('scGraded').textContent = `${totalGraded} / ${QUESTIONS.length}`;
+      document.getElementById('scCorrect').textContent = totalCorrect;
+      document.getElementById('scIncorrect').textContent = totalMissed;
+      document.getElementById('scAccuracy').textContent = totalGraded ? `${Math.round((totalCorrect / totalGraded) * 100)}%` : '0%';
+      document.getElementById('scWeekTable').innerHTML = rows;
+      document.getElementById('reviewMissedBtn').disabled = totalMissed === 0;
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderModeButtons();
+      if (state.view === 'scorecard') renderScorecard();
+      else renderQuiz();
+    }
+
+    // =========================================================================
+    // 9. MODAL & MOBILE DRAWER HELPERS
+    // =========================================================================
+    let modalCallback = null;
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      modalCallback = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalCallback = null;
+    }
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+    document.getElementById('sidebarCloseBtn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('modePracticeBtn').addEventListener('click', () => {
+      state.mode = 'practice';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('modeExamBtn').addEventListener('click', () => {
+      state.mode = 'exam';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderQuiz();
+      }
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      const q = list[state.currentIndex];
+      if (!q) return;
+      state.checked[q.id] = true;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById('submitExamBtn').addEventListener('click', () => {
+      openConfirmModal('Submit Exam?', 'All questions in this section will be graded and explanations revealed.', () => {
+        const list = getFilteredQuestions();
+        list.forEach(q => { state.checked[q.id] = true; });
+        state.examSubmitted[String(state.scope)] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('scorecardBtn').addEventListener('click', () => {
+      state.view = 'scorecard';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('mobileScorecardBtn').addEventListener('click', () => {
+      state.view = 'scorecard';
+      closeMobileSidebar();
+      saveState();
+      renderAll();
+    });
+    document.getElementById('backToQuizBtn').addEventListener('click', () => {
+      state.view = 'quiz';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('reviewMissedBtn').addEventListener('click', () => {
+      state.scope = 'all';
+      state.reviewMissed = true;
+      state.view = 'quiz';
+      state.currentIndex = 0;
+      saveState();
+      renderAll();
+    });
+    document.getElementById('exitReviewBtn').addEventListener('click', () => {
+      state.reviewMissed = false;
+      state.currentIndex = 0;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById('resetWeekBtn').addEventListener('click', () => {
+      const label = state.scope === 'all' ? 'all weeks' : `Week ${state.scope}`;
+      openConfirmModal(`Reset ${label}?`, `This will clear all answers and progress for ${label}.`, () => {
+        const list = state.scope === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.week === state.scope);
+        list.forEach(q => {
+          delete state.answers[q.id];
+          delete state.checked[q.id];
+        });
+        delete state.examSubmitted[String(state.scope)];
+        state.reviewMissed = false;
+        state.currentIndex = 0;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      openConfirmModal('Reset All Progress?', 'This will permanently clear all answers across Weeks 1 to 10.', () => {
+        state.answers = {};
+        state.checked = {};
+        state.examSubmitted = {};
+        state.reviewMissed = false;
+        state.currentIndex = 0;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('modalCancelBtn').addEventListener('click', closeConfirmModal);
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (modalCallback) modalCallback();
+      closeConfirmModal();
+    });
+
+    // Theme Toggle
+    function initTheme() {
+      const savedTheme = localStorage.getItem('mlt_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('mlt_theme', isDark ? 'dark' : 'light');
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
