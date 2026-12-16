@@ -1,81 +1,71 @@
-<div align="center">
+# Machine Learning Techniques (MLT) — Interactive Quiz (Weeks 1–10)
 
-# 🧠 Machine Learning Techniques (MLT) — Practice Portal
+An interactive, single-file web quiz covering all **97 questions** from Weeks 1 to 10 of the Machine Learning Techniques graded assignments. Built for self-paced practice and exam preparation with full math rendering and visual diagrams.
 
-**An interactive, zero-dependency MCQ & Exam Simulation portal covering Weeks 1–10.**
-
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![KaTeX](https://img.shields.io/badge/KaTeX-Math_Rendering-329999?style=for-the-badge)](https://katex.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-
-</div>
+🔗 **Live Demo:** `https://<your-username>.github.io/<your-repo-name>/` *(replace with your GitHub Pages URL)*
 
 ---
 
-## ✨ Features
+## Features
 
-- **📚 Complete 10-Week Question Bank:** 42 curated questions covering all graded assignment topics from Week 1 through Week 10.
-- **🎯 Dual Study Modes:**
-  - **Practice Mode:** Instant answer validation with step-by-step mathematical explanations.
-  - **Exam Mode:** Full simulated test environment with a live timer, question navigator, and a week-by-week accuracy breakdown upon submission.
-- **∑ Crisp Mathematical Typesetting:** Powered by [KaTeX](https://katex.org/) for clean rendering of matrices, vectors, norms, kernels, and probability distributions.
-- **📊 Embedded Vector Diagrams:** High-DPI inline SVG plots for projections, concentric clustering, Beta distributions, convex subgradients, impurity curves, and SVM boundaries.
-- **⚡ Single-File Architecture:** Everything lives inside `mlt-quiz-portal.html`—no build tools, backend servers, or `npm install` required.
+- **Complete Coverage:** All 97 questions organized by Week (Weeks 1–10) plus an **All Weeks** combined mode.
+- **Multiple Question Types:** Supports Single-Choice (**MCQ**), Multiple-Select (**MSQ**), and Numerical Answer Type (**NAT**) inputs with decimal-tolerance grading.
+- **Practice & Exam Modes:**
+  - **Practice Mode:** Instant answer checking with step-by-step explanations.
+  - **Exam Mode:** Timed/full-attempt simulation graded all at once upon submission.
+- **Scorecard & Review:** Per-week progress tracking, overall score breakdown, and a **Review Missed Questions** filter.
+- **Rich Math & Visuals:** Client-side LaTeX rendering via **KaTeX** and custom inline **SVG diagrams** for plots, decision trees, and Voronoi diagrams.
+- **Zero Build Setup:** Everything runs in a single self-contained HTML file—no backend, database, or bundler required.
 
 ---
 
-## 📖 Curriculum Coverage
+## Topics Covered
 
-| Week | Core Topics Covered |
+| Week | Topics |
 | :--- | :--- |
-| **Week 1** | Vector Projections, Residues, Reconstruction Error, Covariance Matrices & PCA |
-| **Week 2** | Kernel Validity, Mercer's Condition, Polynomial Kernels & Kernel PCA |
-| **Week 3** | Lloyd's Algorithm, K-Means Convergence, Voronoi Diagrams & K-Means++ |
-| **Week 4** | Maximum Likelihood Estimation (MLE), Beta-Bernoulli Priors & EM for GMMs |
+| **Week 1** | Projections, Residues, Covariance Matrix & Principal Component Analysis (PCA) |
+| **Week 2** | Kernel Functions, Kernel Matrix & Kernel PCA |
+| **Week 3** | K-Means (Lloyd's Algorithm), Voronoi Diagrams & K-Means++ |
+| **Week 4** | Maximum Likelihood Estimation (MLE), Bayesian Estimation & EM Algorithm (GMM) |
 | **Week 5** | Linear Regression, Gradient Descent, SGD & Kernel Regression |
-| **Week 6** | Ridge Regression, Subgradients & $k$-Fold / Leave-One-Out Cross-Validation |
-| **Week 7** | $k$-Nearest Neighbors ($k$-NN), Entropy, Information Gain & Decision Trees |
-| **Week 8** | Generative vs. Discriminative Models, Naive Bayes & Gaussian Naive Bayes |
-| **Week 9** | Perceptron Convergence Bounds, Linear Separators & Logistic Regression |
-| **Week 10** | Hard-Margin & Soft-Margin SVMs, Dual Formulation, Support Vectors & Kernel SVMs |
+| **Week 6** | Ridge Regression, Sub-gradients & Cross-Validation |
+| **Week 7** | k-Nearest Neighbors (k-NN), Decision Trees (Entropy/IG) & Linear Classifiers |
+| **Week 8** | Generative Models & Naive Bayes (Bernoulli & Gaussian) |
+| **Week 9** | Perceptron Algorithm, Mistake Bounds & Logistic Regression |
+| **Week 10** | Support Vector Machines (Primal/Dual, Hard/Soft Margin & Kernel SVM) |
 
 ---
 
-## 🚀 Quick Start & Hosting
+## Running Locally
 
-### Run Locally
-1. Download `mlt-quiz-portal.html` (rename it to `index.html` for web hosting).
-2. Double-click the file to open it in any modern browser.
-
-### Deploy Publicly (Free)
-Because this portal is a static single-page app, you can host it publicly in seconds:
-
-- **GitHub Pages:**
-  1. Create a new public repository on GitHub.
-  2. Rename `mlt-quiz-portal.html` to `index.html` and upload it alongside this `README.md`.
-  3. Go to **Settings → Pages**, select the `main` branch, and click **Save**.
-- **Netlify / Vercel:**
-  1. Drag and drop the folder containing `index.html` onto [Netlify Drop](https://app.netlify.com/drop) or import your GitHub repo into [Vercel](https://vercel.com/).
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
+   cd <your-repo-name>
+   ```
+2. Open `index.html` (or `mlt-quiz.html`) directly in any modern web browser.
 
 ---
 
-## 🛠️ Adding More Questions
+## Hosting on GitHub Pages
 
-To expand the question bank, open `mlt-quiz-portal.html` in any text editor, locate the `const QUESTIONS = [...]` array inside the `<script>` tag, and append a new object following this structure:
+1. Rename `mlt-quiz.html` to `index.html` in the root of your repository so it loads automatically at your base URL.
+2. Push your files (`index.html` and `README.md`) to your GitHub repository.
+3. Go to **Settings → Pages** in your repository.
+4. Under **Build and deployment → Source**, select **Deploy from a branch**.
+5. Choose the `main` branch and `/ (root)` folder, then click **Save**.
+6. Your quiz will be live at `https://<your-username>.github.io/<your-repo-name>/` within a minute or two.
 
-```javascript
-{
-  week: 10,
-  type: "mcq", // Use "mcq" for single-choice or "msq" for multiple-select
-  q: "Your question text with inline math like $w^T x + b = 0$.",
-  options: [
-    "Option A",
-    "Option B",
-    "Option C",
-    "Option D"
-  ],
-  answer: [0], // Zero-based index of the correct option(s)
-  explanation: "Step-by-step rationale shown after answering."
-}
-```
+---
+
+## Tech Stack
+
+- **HTML5 / CSS3 / Vanilla JavaScript**
+- **[KaTeX](https://katex.org/)** for fast mathematical typesetting
+- **Inline SVG** for geometric plots and diagrams
+
+---
+
+## Disclaimer
+
+This project is intended strictly for personal study, revision, and educational practice.
